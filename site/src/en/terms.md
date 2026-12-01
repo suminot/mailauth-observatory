@@ -37,6 +37,11 @@ const meta = FileAttachment("../data/meta.json").json();
 display(html`<ul>${(meta.attribution ?? []).map((t) => html`<li>${t}</li>`)}</ul>`);
 ```
 
+The Japanese sentence beginning 「このサービスは、国税庁法人番号システム…」 is the notice
+required by Article 6 of the National Tax Agency's Corporate Number Web-API terms. It says
+that this service is built on information obtained through that API, and that its content
+is not guaranteed by the National Tax Agency.
+
 The code is Apache-2.0.
 
 ## How the measurement is conducted
