@@ -2514,3 +2514,21 @@ def test_個社別明細をサイトに置くなら_サイト全体の_Basic_認
     # リポジトリ（公開）の中に明細を置かない
     site = repo_root() / "site" / "src" / str(drill.get("path") or "companies")
     assert not site.exists(), f"{site} がリポジトリにある。明細は公開リポジトリに入れない"
+
+
+def test_houjin_bangou_webapi_notice_is_always_published():
+    """法人番号 Web-API 利用規約 第6条の一文が、どの母集団を公開しても出ること。
+
+    アプリケーション ID を置いた時点で API を使い始める。第6条は「本機能を利用した
+    サービスを提供する場合は」この一文を明示するよう求めており、文言は変えられない。
+    """
+    from mailauth.config import load_yaml
+    from mailauth.p8_publish.runner import attribution_for
+
+    notice = (
+        "このサービスは、国税庁法人番号システムWeb-API 機能を利用して取得した情報をもとに"
+        "作成しているが、サービスの内容は国税庁によって保証されたものではない"
+    )
+    cfg = load_yaml("configs/publish.yaml")
+    for pops in ({"jp-all-listed"}, {"us-all-listed"}, {"jp-all-listed", "jp-all-listed-group"}):
+        assert notice in attribution_for(pops, cfg), f"{sorted(pops)} の公開で第6条の一文が落ちる"
