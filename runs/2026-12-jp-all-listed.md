@@ -2,21 +2,21 @@
 
 - 母集団: `jp-all-listed`
 - 状態: **partial**
-- 集計時刻: 2026-12-01T08:28:50+00:00
-- 警告: 21 件
+- 集計時刻: 2026-12-01T22:59:43+00:00
+- 警告: 24 件
 
 ## 工程
 
 | 工程 | 状態 | 入力 | 成功 | 失敗 | スキップ | 秒 |
 |---|---|---|---|---|---|---|
-| p1_population 母集団確定 | success | 11470 | 3811 | 0 | 7670 | 1314.689 |
-| p2_candidates ドメイン候補生成 | partial | 3811 | 3791 | 3487 | 20 | 10475.281 |
-| p3_domains メールドメイン確定 | partial | 13619 | 6076 | 35 | 7543 | 2069.918 |
-| p4_measure DNS計測 | partial | 6039 | 4169 | 0 | 1870 | 3243.107 |
-| p5_parse パース | success | 261042 | 4203 | 0 | 0 | 233.706 |
-| p6_infer 推察 | success | 4203 | 12741 | 0 | 0 | 2.396 |
-| p7_aggregate 集計 | success | 4203 | 25 | 0 | 0 | 1.228 |
-| p8_publish 公開 | success | 581 | 1163 | 0 | 0 | 0.138 |
+| p1_population 母集団確定 | success | 11470 | 3811 | 0 | 7670 | 73.432 |
+| p2_candidates ドメイン候補生成 | partial | 3811 | 3793 | 1738 | 18 | 10454.399 |
+| p3_domains メールドメイン確定 | partial | 14964 | 7081 | 160 | 7883 | 2272.607 |
+| p4_measure DNS計測 | success | 7038 | 558 | 0 | 6503 | 191.68 |
+| p5_parse パース | success | 406890 | 7081 | 0 | 0 | 403.802 |
+| p6_infer 推察 | success | 7081 | 20205 | 0 | 0 | 5.895 |
+| p7_aggregate 集計 | success | 7081 | 25 | 0 | 0 | 2.298 |
+| p8_publish 公開 | success | 597 | 1195 | 0 | 0 | 0.182 |
 
 ## 工程間の件数
 
@@ -27,17 +27,17 @@
 | 前 | 後 | 前の成功 | 後の入力 | 差 |
 |---|---|---|---|---|
 | p1_population | p2_candidates | 3811 | 3811 | 0 |
-| p2_candidates | p3_domains | 3791 | 13619 | 9828 |
-| p3_domains | p4_measure | 6076 | 6039 | -37 |
-| p4_measure | p5_parse | 4169 | 261042 | 256873 |
-| p5_parse | p6_infer | 4203 | 4203 | 0 |
-| p6_infer | p7_aggregate | 12741 | 4203 | -8538 |
-| p7_aggregate | p8_publish | 25 | 581 | 556 |
+| p2_candidates | p3_domains | 3793 | 14964 | 11171 |
+| p3_domains | p4_measure | 7081 | 7038 | -43 |
+| p4_measure | p5_parse | 558 | 406890 | 406332 |
+| p5_parse | p6_infer | 7081 | 7081 | 0 |
+| p6_infer | p7_aggregate | 20205 | 7081 | -13124 |
+| p7_aggregate | p8_publish | 25 | 597 | 572 |
 
 ## P1 の起点ドメインの内訳
 
-- `co_jp_homepage`: attempted 53・no_english_name 0・from_kana 12・found_from_kana 1・core_too_short 3・no_guess_exists 12・page_unreachable 3・name_not_on_page 10・found 25・found_by_cert_org 0・cert_lookups 6・found_other_tld 2・meta_refresh_followed 4・dns_queries 276・pages_fetched 108・cache_hit 0・missing_before 53・filled 25・still_missing 28
-- `wikidata_identity`: bindings 90,654・key_count 87,812・unusable_keys 0・conflicts 699・dropped_ambiguous 0・website 32,975・lei 636・missing_before 1,818・filled 1,204・lei_filled 60・still_missing 614
+- `co_jp_homepage`: attempted 3・no_english_name 0・from_kana 1・found_from_kana 0・core_too_short 0・no_guess_exists 0・page_unreachable 3・name_not_on_page 0・found 0・found_by_cert_org 0・cert_lookups 2・found_other_tld 0・meta_refresh_followed 0・dns_queries 18・pages_fetched 12・cache_hit 50・missing_before 53・filled 25・still_missing 28
+- `wikidata_identity`: bindings 90,661・key_count 87,817・unusable_keys 0・conflicts 700・dropped_ambiguous 0・website 32,979・lei 636・missing_before 1,818・filled 1,204・lei_filled 60・still_missing 614
 
 ## 警告
 
@@ -49,35 +49,38 @@
 ### p2_candidates
 
 - `SHARED_RUA_DOMAIN_DROPPED`: 複数企業の rua 宛先になっているドメインを候補から落とした。**第三者のレポート処理サービスを企業のドメインとして計測しない。** ベンダー名が分かれば configs/vendors/dmarc_rua_vendors.yaml に、本当にグループ共用なら configs/domains/manual_domains.csv に足すこと
-- `DOMAIN_SHARED_BY_ENTITIES` ×12: 同一ドメインが複数企業に紐づいている。持株会社・グループ共用の可能性
-- `UNALIGNED_RUA_TARGET` ×167: 自社ドメインでない rua 宛先があった。**候補にしていない。** 第三者のレポート処理サービスであり、その企業の送信ドメインではない。ベンダー名が分かれば configs/vendors/dmarc_rua_vendors.yaml に足すと P6 の dmarc_vendor 推定が埋まる
-- `CT_FETCH_BUDGET_SPENT` ×3436: CT を取りにいく持ち時間（ct.fetch_budget_minutes）を使い切り、3436 件の起点ドメインはキャッシュに無いまま進めた。**この月の CT 由来の候補はその分欠けている。** 積み残しに書いたので、月のあいだに ct-backfill が取り、同じ run_id の流し直しで使われる
+- `SUBDOMAIN_LIMIT_REACHED` ×15: 1社あたりのサブドメイン上限 20 を超えた分を捨てた。**apex の枠は減っていない**
+- `DOMAIN_SHARED_BY_ENTITIES` ×17: 同一ドメインが複数企業に紐づいている。持株会社・グループ共用の可能性
+- `UNALIGNED_RUA_TARGET` ×168: 自社ドメインでない rua 宛先があった。**候補にしていない。** 第三者のレポート処理サービスであり、その企業の送信ドメインではない。ベンダー名が分かれば configs/vendors/dmarc_rua_vendors.yaml に足すと P6 の dmarc_vendor 推定が埋まる
+- `CT_FETCH_BUDGET_SPENT` ×1667: CT を取りにいく持ち時間（ct.fetch_budget_minutes）を使い切り、1667 件の起点ドメインはキャッシュに無いまま進めた。**この月の CT 由来の候補はその分欠けている。** 積み残しに書いたので、月のあいだに ct-backfill が取り、同じ run_id の流し直しで使われる
 
 ### p4_measure
 
-- `RESUME_FOUND_NOTHING`: --resume を指定したが、続きから測れる bronze が無かった。最初から測っている（bronze が消えている可能性がある）
-- `STOPPED_AT_TIME_BUDGET` ×1870: 持ち時間（54.0 分）に達したため、1870 ドメインを測らずに止めた。**「観測できなかった」ではなく「まだ測っていない」**。同じ run_id で --resume を付けて流すと続きから測る
-- `WILDCARD_DNS` ×12: 実在しないセレクタに応答したドメイン。何にでも答える DNS のため DKIM の検出結果は偽陽性の可能性がある
+- `RESUMED_FROM_EXISTING_BRONZE` ×6503: 同じ run の bronze に 6503 ドメインぶんが既にあったため測り直していない。**「観測していない」のではなく「前回の実行で観測済み」である**
+- `BRONZE_APPENDED_TO_EXISTING` ×9: 同じ run に既存の bronze があったため、上書きせず新しいパートに追記した（bronze は不変・追記のみ）。--resume なので、既に測り終えたドメインは測り直していない
+- `WILDCARD_DNS` ×6: 実在しないセレクタに応答したドメイン。何にでも答える DNS のため DKIM の検出結果は偽陽性の可能性がある
 
 ### p5_parse
 
-- `DKIM_WILDCARD_SUSPECT` ×12: 対照クエリが応答したドメイン。DKIM の検出は偽陽性の可能性
+- `BRONZE_OUTSIDE_MEASURED_SET` ×23: 同じ run の bronze に、いまの P3 が計測対象にしていないドメインがあった（前の試行の残り）。facts に入れていない
+- `DKIM_WILDCARD_SUSPECT` ×33: 対照クエリが応答したドメイン。DKIM の検出は偽陽性の可能性
+- `RUA_DOMAIN_UNREGISTERED`: rua の宛先ドメインが未登録。第三者が登録すればレポートが漏洩しうる（Hureau et al., PAM 2024）
 - `MTA_STS_POLICY_UNUSABLE` ×2: MTA-STS の TXT はあるが、ポリシーを取れない・読めないドメイン。**送る側の MTA も同じく読めないので、MTA-STS は効いていない**
 - `MTA_STS_MX_MISMATCH`: MTA-STS のポリシーの mx に、実際の MX が入っていない。**enforce なら、対応している送り手からのメールが届かない**
-- `MX_UNREACHABLE` ×36: どの MX ホストにも宛先が無い（名前が無い、またはアドレスが無い）ドメイン。**このドメイン宛のメールは届かない。** 終わったサービスや綴りの誤りを指したままのものがある
-- `MX_DOMAIN_UNREGISTERED`: MX ホストの登録ドメインが未登録。**第三者が登録すれば、その企業のドメイン宛のメールを受け取れる**（rua の未登録と同じ形）
+- `MX_UNREACHABLE` ×51: どの MX ホストにも宛先が無い（名前が無い、またはアドレスが無い）ドメイン。**このドメイン宛のメールは届かない。** 終わったサービスや綴りの誤りを指したままのものがある
+- `MX_DOMAIN_UNREGISTERED` ×2: MX ホストの登録ドメインが未登録。**第三者が登録すれば、その企業のドメイン宛のメールを受け取れる**（rua の未登録と同じ形）
 
 ### p6_infer
 
-- `UNKNOWN_MX_HOSTS` ×100: 辞書に無い MX ホストが 147 種、338 ドメインぶんある。**一覧に出しているのは上位 100 種まで**で、ほかに 47 種（47 ドメイン）が載っていない。**自社ドメイン配下の MX 779 ドメイン（639 社）は一覧から外している** ── 辞書に足してもその1社にしか効かない。**名前の無い MX ホスト 52 ドメインぶんも外している**（製品ではない。P5 の MX_UNREACHABLE を見ること）。頻度順の上位を手で辞書に追記すると推定率が上がる（DESIGN.md P6 実装メモ）
-- `SECURITY_GATEWAY_UNDETECTABLE` ×3022: セキュリティ製品を DNS 上で検出できなかったドメイン。**理由の内訳: api_mode_product 2360件、self_hosted_mx 630件、spf_flattened 32件、tenant_placeholder_mx 3件。** どれも「使っていない」と解釈してはならない
+- `NO_INFERENCE_RATE_HIGH` ×1558: 推定が付かないドメインが 22.0% で受け入れ基準（20% 未満）を超えている。unknown_mx_hosts から辞書を拡充する
+- `UNKNOWN_MX_HOSTS` ×100: 辞書に無い MX ホストが 244 種、605 ドメインぶんある。**一覧に出しているのは上位 100 種まで**で、ほかに 144 種（157 ドメイン）が載っていない。**自社ドメイン配下の MX 1270 ドメイン（1013 社）は一覧から外している** ── 辞書に足してもその1社にしか効かない。**名前の無い MX ホスト 72 ドメインぶんも外している**（製品ではない。P5 の MX_UNREACHABLE を見ること）。頻度順の上位を手で辞書に追記すると推定率が上がる（DESIGN.md P6 実装メモ）
+- `SECURITY_GATEWAY_UNDETECTABLE` ×5299: セキュリティ製品を DNS 上で検出できなかったドメイン。**理由の内訳: api_mode_product 4221件、self_hosted_mx 1029件、spf_flattened 49件、tenant_placeholder_mx 6件。** どれも「使っていない」と解釈してはならない
 
 ### p7_aggregate
 
 - `CELL_SUPPRESSED` ×2: 秘匿セルが1つだけだと合計から逆算できるため、次に小さいセル 7（n=5）も秘匿した（2次秘匿）
-- `DOMAINS_UNOBSERVED` ×3163: 前月あったが今月観測できなかったドメイン。**消滅ではない。** 差分では判定を保留している
+- `DOMAINS_UNOBSERVED` ×1095: 前月あったが今月観測できなかったドメイン。**消滅ではない。** 差分では判定を保留している
 - `GOLD_FROM_DEGRADED_RUN`: P2 は相手が落ちていた（CT_FETCH_BUDGET_SPENT）が、既にある gold より分母が小さくならないので書いた。CT 由来の候補はキャッシュにあった分だけである
-- `GOLD_BELOW_PREVIOUS_MONTH` ×2: P2 は相手が落ちていた（CT_FETCH_BUDGET_SPENT）うえ、前の月（2026-11）より分母が小さい: jp-all-listed（6,203 → 3,843 ドメイン）、jp-nikkei225（835 → 298 ドメイン）。**公開しない**（数字は成果物で見られる）。相手が戻ってから同じ run_id で流し直す
 
 ### p8_publish
 

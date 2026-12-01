@@ -3,9 +3,57 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-11-09T00:48:27+00:00）。
+この一覧は `mailauth changelog` が生成している（2026-12-01T22:59:41+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
+
+## 2026-12
+
+### 計測側の変更
+
+- `p1_population` の mailauth: `(なし)` → `0.1.0`
+- `p2_candidates` の mailauth: `(なし)` → `0.1.0`
+- `p3_domains` の mailauth: `(なし)` → `0.1.0`
+- `p4_measure` の mailauth: `(なし)` → `0.1.0`
+- `p5_parse` の mailauth: `(なし)` → `0.1.0`
+- `p5_parse` の parser: `(なし)` → `1.7.0`
+- `p6_infer` の fingerprints: `(なし)` → `dmarc_rua_vendors.yaml=2026-11-01;esp.yaml=2026-09-29;platforms.yaml=2026-11-11;security_gw.yaml=2026-11-01;verification_txt.yaml=2026-08-01`
+- `p6_infer` の inference: `(なし)` → `1.0.0`
+- `p6_infer` の mailauth: `(なし)` → `0.1.0`
+- `p1_population` の設定が変わった （(なし) → `sha256:81aed79a127c…`）
+- `p2_candidates` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
+- `p3_domains` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
+- `p4_measure` の設定が変わった （(なし) → `sha256:14eab23a7290…`）
+- `p5_parse` の設定が変わった （(なし) → (なし)）
+- `p6_infer` の設定が変わった （(なし) → (なし)）
+
+> 解釈: 
+
+### 主要指標の増減
+
+| 母集団 | 指標 | 前月 | 当月 | 差 |
+|---|---|---|---|---|
+| jp-all-listed | total_entities | 3814 | 3811 | -3 |
+| jp-all-listed | total_domains | 6203 | 6509 | +306 |
+| jp-all-listed | observed_domains | 6203 | 6509 | +306 |
+| jp-all-listed | spf_adopted_domains | 5349 | 5336 | -13 |
+| jp-all-listed | dmarc_adopted_domains | 3853 | 4005 | +152 |
+| jp-all-listed | dmarc_enforced_domains | 954 | 989 | +35 |
+| jp-all-listed | enforced_reject_domains | 326 | 353 | +27 |
+| jp-all-listed | dkim_detected_domains | 2746 | 2851 | +105 |
+| jp-all-listed | parked_hardened | 12 | 14 | +2 |
+| jp-all-listed | parked_neglected | 537 | 863 | +326 |
+| jp-nikkei225 | total_domains | 835 | 1376 | +541 |
+| jp-nikkei225 | observed_domains | 835 | 1376 | +541 |
+| jp-nikkei225 | entities_with_domains | 224 | 225 | +1 |
+| jp-nikkei225 | spf_adopted_domains | 584 | 731 | +147 |
+| jp-nikkei225 | dmarc_adopted_domains | 436 | 562 | +126 |
+| jp-nikkei225 | dmarc_enforced_domains | 209 | 269 | +60 |
+| jp-nikkei225 | enforced_reject_domains | 102 | 134 | +32 |
+| jp-nikkei225 | dkim_detected_domains | 294 | 316 | +22 |
+| jp-nikkei225 | parked_neglected | 168 | 549 | +381 |
+
+- 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
 
 ## 2026-11
 
