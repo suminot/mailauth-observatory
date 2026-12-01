@@ -66,6 +66,12 @@ jobs:
           if [ -z "$RUN_ID" ]; then RUN_ID=$(date -u +%Y-%m); fi
           echo "id=$RUN_ID" >> "$GITHUB_OUTPUT"
           echo "run_id=$RUN_ID"
+          # **連鎖で次に頼むのは、いつも当月。** 2026-11 から 12 月に替わっても、
+          # 連鎖は 2026-11 を頼み続け、12 月の CT キャッシュは空のままだった
+          # （2026-12-01、12 月の国内は CT 由来の候補が欠け、分母が前月より
+          # 小さいとして gold を出さなかった）。手で過去の月を指定した回は、
+          # その月を1回測り、次からは当月に戻る
+          echo "next=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
       # **月次計測が走っている間は触らない。** 向こうも同じ月の CT キャッシュを
       # 読み書きしていて、後から保存した方が先の分を上書きする
@@ -262,7 +268,7 @@ jobs:
           && steps.fill.outputs.pending != '0'
         run: |
           gh workflow run ct-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main \
-            -f run_id="${{ steps.run.outputs.id }}"
+            -f run_id="${{ steps.run.outputs.next }}"
           echo "積み残し ${{ steps.fill.outputs.pending }} 件。続きを頼んだ" >> "$GITHUB_STEP_SUMMARY"
 
       # **取れなかった回も、待ってから次を頼む。** 毎時の schedule は 30 時間で
@@ -280,5 +286,5 @@ jobs:
         run: |
           sleep 1200
           gh workflow run ct-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main \
-            -f run_id="${{ steps.run.outputs.id }}"
+            -f run_id="${{ steps.run.outputs.next }}"
           echo "crt.sh から取れなかった。20 分待って続きを頼んだ（積み残し ${{ steps.fill.outputs.pending }} 件）" >> "$GITHUB_STEP_SUMMARY"

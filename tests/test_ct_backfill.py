@@ -1119,3 +1119,17 @@ def test_組織名検索で落ちていると見切ったことを報告に残�
     assert report.crtsh == {}
     assert report.crtsh_org["upstream_down"]
     assert report.crtsh_org["tried"] == 2
+
+
+def test_連鎖で次に頼むのは当月_月が替わっても前の月を頼み続けない():
+    """2026-12-01、連鎖が 2026-11 を頼み続け、12 月の CT キャッシュが空のまま
+    月次計測が走った。続きを頼む2つの手順は、どちらも当月を渡す。"""
+    steps = _steps()
+    decide = steps[_index("run_id を決める")]["run"]
+    assert 'echo "next=$(date -u +%Y-%m)"' in decide
+    for name in ("続きを頼む", "取れなかった回は待ってから続きを頼む"):
+        run = steps[_index(name)]["run"]
+        assert "steps.run.outputs.next" in run
+        assert "steps.run.outputs.id" not in run
+    # 月次計測の流し直しは、補充した月そのものを流す
+    assert "steps.run.outputs.id" in steps[_index("月次計測を流し直す")]["run"]
