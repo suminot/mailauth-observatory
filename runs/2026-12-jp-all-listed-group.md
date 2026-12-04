@@ -2,21 +2,21 @@
 
 - 母集団: `jp-all-listed-group`
 - 状態: **partial**
-- 集計時刻: 2026-12-04T08:34:04+00:00
+- 集計時刻: 2026-12-04T18:51:40+00:00
 - 警告: 18 件
 
 ## 工程
 
 | 工程 | 状態 | 入力 | 成功 | 失敗 | スキップ | 秒 |
 |---|---|---|---|---|---|---|
-| p1_population 母集団確定 | success | 1810 | 1282 | 0 | 4 | 1512.551 |
-| p2_candidates ドメイン候補生成 | success | 1282 | 1282 | 0 | 0 | 386.734 |
-| p3_domains メールドメイン確定 | partial | 4062 | 1577 | 23 | 2485 | 613.517 |
-| p4_measure DNS計測 | success | 1545 | 8 | 0 | 1538 | 11.594 |
-| p5_parse パース | success | 90433 | 1577 | 0 | 0 | 91.232 |
-| p6_infer 推察 | success | 1577 | 4017 | 0 | 0 | 1.322 |
-| p7_aggregate 集計 | success | 1577 | 2 | 0 | 0 | 0.663 |
-| p8_publish 公開 | success | 677 | 1355 | 0 | 0 | 0.19 |
+| p1_population 母集団確定 | success | 1810 | 1282 | 0 | 4 | 1651.578 |
+| p2_candidates ドメイン候補生成 | success | 1282 | 1282 | 0 | 0 | 406.666 |
+| p3_domains メールドメイン確定 | partial | 4065 | 1579 | 22 | 2486 | 614.159 |
+| p4_measure DNS計測 | success | 1547 | 2 | 0 | 1546 | 12.838 |
+| p5_parse パース | success | 90576 | 1579 | 0 | 0 | 91.342 |
+| p6_infer 推察 | success | 1579 | 4020 | 0 | 0 | 0.962 |
+| p7_aggregate 集計 | success | 1579 | 2 | 0 | 0 | 0.525 |
+| p8_publish 公開 | success | 773 | 3145 | 0 | 0 | 0.162 |
 
 ## 工程間の件数
 
@@ -27,17 +27,17 @@
 | 前 | 後 | 前の成功 | 後の入力 | 差 |
 |---|---|---|---|---|
 | p1_population | p2_candidates | 1282 | 1282 | 0 |
-| p2_candidates | p3_domains | 1282 | 4062 | 2780 |
-| p3_domains | p4_measure | 1577 | 1545 | -32 |
-| p4_measure | p5_parse | 8 | 90433 | 90425 |
-| p5_parse | p6_infer | 1577 | 1577 | 0 |
-| p6_infer | p7_aggregate | 4017 | 1577 | -2440 |
-| p7_aggregate | p8_publish | 2 | 677 | 675 |
+| p2_candidates | p3_domains | 1282 | 4065 | 2783 |
+| p3_domains | p4_measure | 1579 | 1547 | -32 |
+| p4_measure | p5_parse | 2 | 90576 | 90574 |
+| p5_parse | p6_infer | 1579 | 1579 | 0 |
+| p6_infer | p7_aggregate | 4020 | 1579 | -2441 |
+| p7_aggregate | p8_publish | 2 | 773 | 771 |
 
 ## P1 の起点ドメインの内訳
 
 - `group`: rows 9,300・found 1,810・from_wikidata 526・from_co_jp_guess 119・parent_not_listed 2・listed_company 222・listed_domain 132・duplicate_number 25・many_parents 143・group_site 4・entities 1,282
-- `group_co_jp_guess`: targets 4,549・attempted 107・cache_hit 4,362・found 118・no_parent_mention 0・deferred 0・no_reading 80・gbizinfo.attempted 4,549・gbizinfo.cache_hit 4,549・gbizinfo.error 0・gbizinfo.with_reading 4,469・guesser.attempted 107・guesser.no_english_name 0・guesser.from_kana 104・guesser.found_from_kana 0・guesser.core_too_short 0・guesser.no_guess_exists 0・guesser.page_unreachable 106・guesser.name_not_on_page 1・guesser.found 0・guesser.found_by_cert_org 0・guesser.cert_lookups 0・guesser.found_other_tld 0・guesser.meta_refresh_followed 1・guesser.dns_queries 585・guesser.pages_fetched 526
+- `group_co_jp_guess`: targets 4,549・attempted 106・cache_hit 4,363・found 118・no_parent_mention 0・deferred 0・no_reading 80・gbizinfo.attempted 4,549・gbizinfo.cache_hit 4,549・gbizinfo.error 0・gbizinfo.with_reading 4,469・guesser.attempted 106・guesser.no_english_name 0・guesser.from_kana 103・guesser.found_from_kana 0・guesser.core_too_short 0・guesser.no_guess_exists 0・guesser.page_unreachable 106・guesser.name_not_on_page 0・guesser.found 0・guesser.found_by_cert_org 0・guesser.cert_lookups 0・guesser.found_other_tld 0・guesser.meta_refresh_followed 0・guesser.dns_queries 582・guesser.pages_fetched 524
 
 ## 警告
 
@@ -52,8 +52,8 @@
 
 ### p4_measure
 
-- `RESUMED_FROM_EXISTING_BRONZE` ×1538: 同じ run の bronze に 1538 ドメインぶんが既にあったため測り直していない。**「観測していない」のではなく「前回の実行で観測済み」である**
-- `BRONZE_APPENDED_TO_EXISTING` ×5: 同じ run に既存の bronze があったため、上書きせず新しいパートに追記した（bronze は不変・追記のみ）。--resume なので、既に測り終えたドメインは測り直していない
+- `RESUMED_FROM_EXISTING_BRONZE` ×1546: 同じ run の bronze に 1546 ドメインぶんが既にあったため測り直していない。**「観測していない」のではなく「前回の実行で観測済み」である**
+- `BRONZE_APPENDED_TO_EXISTING` ×6: 同じ run に既存の bronze があったため、上書きせず新しいパートに追記した（bronze は不変・追記のみ）。--resume なので、既に測り終えたドメインは測り直していない
 
 ### p5_parse
 
@@ -68,13 +68,13 @@
 
 - `NO_INFERENCE_RATE_HIGH` ×349: 推定が付かないドメインが 22.1% で受け入れ基準（20% 未満）を超えている。unknown_mx_hosts から辞書を拡充する
 - `UNKNOWN_MX_HOSTS` ×79: 辞書に無い MX ホストが 79 種、186 ドメインぶんある。**全部を一覧に出している。****自社ドメイン配下の MX 328 ドメイン（242 社）は一覧から外している** ── 辞書に足してもその1社にしか効かない。**名前の無い MX ホスト 19 ドメインぶんも外している**（製品ではない。P5 の MX_UNREACHABLE を見ること）。頻度順の上位を手で辞書に追記すると推定率が上がる（DESIGN.md P6 実装メモ）
-- `SECURITY_GATEWAY_UNDETECTABLE` ×1241: セキュリティ製品を DNS 上で検出できなかったドメイン。**理由の内訳: api_mode_product 956件、self_hosted_mx 282件、spf_flattened 3件。** どれも「使っていない」と解釈してはならない
+- `SECURITY_GATEWAY_UNDETECTABLE` ×1242: セキュリティ製品を DNS 上で検出できなかったドメイン。**理由の内訳: api_mode_product 957件、self_hosted_mx 282件、spf_flattened 3件。** どれも「使っていない」と解釈してはならない
 
 ### p7_aggregate
 
 - `COMMON12_UNMAPPED` ×1506: 共通12分類が付いていない企業は業種別集計から外した。業種不明を1つの業種として扱うと分母が歪む
-- `DOMAINS_UNOBSERVED` ×290: 前月あったが今月観測できなかったドメイン。**消滅ではない。** 差分では判定を保留している
-- `GOLD_OTHER_POPULATIONS_KEPT` ×152: 同じ月の gold にあった他の母集団の行を残した: jp-all-listed, jp-nikkei225
+- `DOMAINS_UNOBSERVED` ×289: 前月あったが今月観測できなかったドメイン。**消滅ではない。** 差分では判定を保留している
+- `GOLD_OTHER_POPULATIONS_KEPT` ×248: 同じ月の gold にあった他の母集団の行を残した: jp-all-listed, jp-nikkei225, us-all-listed
 
 ### p8_publish
 
