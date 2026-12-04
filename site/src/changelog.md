@@ -79,17 +79,6 @@
 | jp-nikkei225-group | dkim_detected_domains | 99 | 82 | -17 |
 | jp-nikkei225-group | parked_hardened | 0 | 1 | +1 |
 | jp-nikkei225-group | parked_neglected | 47 | 45 | -2 |
-| us-all-listed | total_entities | 5254 | 5230 | -24 |
-| us-all-listed | total_domains | 9739 | 8992 | -747 |
-| us-all-listed | observed_domains | 9739 | 8992 | -747 |
-| us-all-listed | entities_with_domains | 5200 | 5171 | -29 |
-| us-all-listed | spf_adopted_domains | 7404 | 7100 | -304 |
-| us-all-listed | dmarc_adopted_domains | 6694 | 6393 | -301 |
-| us-all-listed | dmarc_enforced_domains | 5113 | 4958 | -155 |
-| us-all-listed | enforced_reject_domains | 3105 | 3000 | -105 |
-| us-all-listed | dkim_detected_domains | 4938 | 4873 | -65 |
-| us-all-listed | parked_hardened | 114 | 59 | -55 |
-| us-all-listed | parked_neglected | 1708 | 1369 | -339 |
 
 - 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
 
