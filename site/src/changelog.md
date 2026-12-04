@@ -3,7 +3,7 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-12-04T22:39:29+00:00）。
+この一覧は `mailauth changelog` が生成している（2026-12-04T23:25:26+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
 
@@ -20,15 +20,12 @@
 - `p6_infer` の fingerprints: `(なし)` → `dmarc_rua_vendors.yaml=2026-11-01;esp.yaml=2026-09-29;platforms.yaml=2026-11-11;security_gw.yaml=2026-11-01;verification_txt.yaml=2026-08-01`
 - `p6_infer` の inference: `(なし)` → `1.0.0`
 - `p6_infer` の mailauth: `(なし)` → `0.1.0`
-- `p8_publish` の mailauth: `(なし)` → `0.1.0`
-- `p8_publish` の publisher: `(なし)` → `1.0.0`
-- `p1_population` の設定が変わった （(なし) → `sha256:953f8cfa0d82…`）
+- `p1_population` の設定が変わった （(なし) → `sha256:6558e0840b1f…`）
 - `p2_candidates` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
 - `p3_domains` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
 - `p4_measure` の設定が変わった （(なし) → `sha256:14eab23a7290…`）
 - `p5_parse` の設定が変わった （(なし) → (なし)）
 - `p6_infer` の設定が変わった （(なし) → (なし)）
-- `p8_publish` の設定が変わった （(なし) → (なし)）
 
 > 解釈: 
 
@@ -48,16 +45,16 @@
 | jp-all-listed | parked_hardened | 12 | 22 | +10 |
 | jp-all-listed | parked_neglected | 537 | 1352 | +815 |
 | jp-all-listed-group | total_entities | 1277 | 1282 | +5 |
-| jp-all-listed-group | total_domains | 1620 | 1398 | -222 |
-| jp-all-listed-group | observed_domains | 1620 | 1398 | -222 |
+| jp-all-listed-group | total_domains | 1620 | 1427 | -193 |
+| jp-all-listed-group | observed_domains | 1620 | 1427 | -193 |
 | jp-all-listed-group | entities_with_domains | 1274 | 1280 | +6 |
-| jp-all-listed-group | spf_adopted_domains | 1299 | 1166 | -133 |
-| jp-all-listed-group | dmarc_adopted_domains | 906 | 836 | -70 |
-| jp-all-listed-group | dmarc_enforced_domains | 228 | 194 | -34 |
-| jp-all-listed-group | enforced_reject_domains | 97 | 85 | -12 |
-| jp-all-listed-group | dkim_detected_domains | 602 | 558 | -44 |
+| jp-all-listed-group | spf_adopted_domains | 1299 | 1189 | -110 |
+| jp-all-listed-group | dmarc_adopted_domains | 906 | 852 | -54 |
+| jp-all-listed-group | dmarc_enforced_domains | 228 | 199 | -29 |
+| jp-all-listed-group | enforced_reject_domains | 97 | 88 | -9 |
+| jp-all-listed-group | dkim_detected_domains | 602 | 567 | -35 |
 | jp-all-listed-group | parked_hardened | 3 | 6 | +3 |
-| jp-all-listed-group | parked_neglected | 242 | 162 | -80 |
+| jp-all-listed-group | parked_neglected | 242 | 168 | -74 |
 | jp-nikkei225 | total_domains | 835 | 2091 | +1256 |
 | jp-nikkei225 | observed_domains | 835 | 2091 | +1256 |
 | jp-nikkei225 | entities_with_domains | 224 | 225 | +1 |
@@ -69,14 +66,14 @@
 | jp-nikkei225 | parked_hardened | 3 | 9 | +6 |
 | jp-nikkei225 | parked_neglected | 168 | 972 | +804 |
 | jp-nikkei225-group | total_entities | 222 | 224 | +2 |
-| jp-nikkei225-group | total_domains | 273 | 240 | -33 |
-| jp-nikkei225-group | observed_domains | 273 | 240 | -33 |
+| jp-nikkei225-group | total_domains | 273 | 244 | -29 |
+| jp-nikkei225-group | observed_domains | 273 | 244 | -29 |
 | jp-nikkei225-group | entities_with_domains | 221 | 224 | +3 |
-| jp-nikkei225-group | spf_adopted_domains | 215 | 185 | -30 |
-| jp-nikkei225-group | dmarc_adopted_domains | 171 | 144 | -27 |
-| jp-nikkei225-group | dmarc_enforced_domains | 51 | 44 | -7 |
-| jp-nikkei225-group | enforced_reject_domains | 31 | 24 | -7 |
-| jp-nikkei225-group | dkim_detected_domains | 99 | 82 | -17 |
+| jp-nikkei225-group | spf_adopted_domains | 215 | 189 | -26 |
+| jp-nikkei225-group | dmarc_adopted_domains | 171 | 148 | -23 |
+| jp-nikkei225-group | dmarc_enforced_domains | 51 | 45 | -6 |
+| jp-nikkei225-group | enforced_reject_domains | 31 | 25 | -6 |
+| jp-nikkei225-group | dkim_detected_domains | 99 | 86 | -13 |
 | jp-nikkei225-group | parked_hardened | 0 | 1 | +1 |
 | jp-nikkei225-group | parked_neglected | 47 | 45 | -2 |
 | us-all-listed | total_entities | 5254 | 5230 | -24 |

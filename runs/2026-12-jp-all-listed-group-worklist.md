@@ -21,6 +21,7 @@
 | `bit-drive.ne.jp` | 4 | 1 | `vcgws4.bit-drive.ne.jp`, `vcgwp2.bit-drive.ne.jp`, `vcgwp1.bit-drive.ne.jp` |
 | `ddreams.jp` | 4 | 1 | `mail-swp2.ddreams.jp`, `mail-swp1.ddreams.jp`, `mail-sg1.ddreams.jp` |
 | `fsi.ne.jp` | 4 | 1 | `sagw.fsi.ne.jp`, `argw.fsi.ne.jp` |
+| `thalesgroup.com` | 4 | 1 | `mx02.thalesgroup.com`, `mx01.thalesgroup.com` |
 | `hetemail.jp` | 3 | 1 | `mx.hetemail.jp` |
 | `mitene.jp` | 3 | 1 | `mx.mitene.jp`, `mx-1.mitene.jp`, `mx-0.mitene.jp` |
 | `msaas.jp` | 3 | 1 | `mail-mgcm.msaas.jp`, `mail-mgcm04.msaas.jp` |
@@ -43,7 +44,6 @@
 | `ryucom.ne.jp` | 2 | 1 | `mailgw.ryucom.ne.jp` |
 | `s3od.jp` | 2 | 1 | `mx4.s3od.jp`, `mx3.s3od.jp` |
 | `secu-dity.jp` | 2 | 1 | `bc.secu-dity.jp` |
-| `thalesgroup.com` | 2 | 1 | `mx02.thalesgroup.com`, `mx01.thalesgroup.com` |
 | `vanceport2.sakura.ne.jp` | 2 | 1 | `vanceport2.sakura.ne.jp` |
 | `zaq.ne.jp` | 2 | 1 | `mgw1.mx.zaq.ne.jp`, `mgw2.mx.zaq.ne.jp` |
 | `aics.ne.jp` | 1 | 1 | `amxi.aics.ne.jp` |
