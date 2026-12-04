@@ -180,7 +180,34 @@ def truncated_by(run_id: str) -> str | None:
     YAML ではなく gold を作るここで止めるのは、検査できるからである。
     """
     codes = _p2_warning_codes(run_id)
-    return next((c for c in codes if c in TRUNCATION_WARNINGS), None)
+    found = next((c for c in codes if c in TRUNCATION_WARNINGS), None)
+    if found:
+        return found
+    # **P2 そのものが落ちた run からも gold を作らない。** 落ちた P2 は
+    # 警告を書く前に止まるので、上の警告だけでは見分けられない。
+    #
+    # 2026-12-04 の米国の再試行は P2 が EOFError で落ちたが、同じ run の
+    # 前の試行の P2 の出力（CT を取り切れなかった候補）が残っていたので
+    # P3〜P8 が回り、前の月より分母が小さい gold（9,739 → 8,992 ドメイン）
+    # が公開された。前の試行では GOLD_BELOW_PREVIOUS_MONTH で止まっていた数字である
+    if _phase_status(run_id, "p2_candidates") == "failed":
+        return "P2_FAILED"
+    return None
+
+
+def _phase_status(run_id: str, phase: str) -> str | None:
+    """その工程の manifest の status。manifest が無い・読めなければ None。"""
+    from ..manifest import MANIFEST_FILENAME
+
+    path = phase_dir(run_id, phase) / MANIFEST_FILENAME
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    status = data.get("status")
+    return str(status) if status is not None else None
 
 
 def _merge_other_populations(
@@ -394,7 +421,7 @@ def run(
         truncation = truncated_by(run_id)
         if truncation:
             raise TruncatedRunError(
-                f"{run_id} の P2 が途中でやめている（{truncation}）。"
+                f"{run_id} の P2 が途中でやめている・落ちている（{truncation}）。"
                 "**母集団の一部しか測っていないので gold を作らない。** "
                 "作ると、その一部が母集団の数字として公開される"
                 "（2026-10-13 に 3,198 ドメインの公開が 50 ドメインで上書きされた）。"

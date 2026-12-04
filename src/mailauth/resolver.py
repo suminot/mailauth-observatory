@@ -328,7 +328,12 @@ class DnsResolver:
                         try:
                             resp = dns.query.tcp(query, nameserver, timeout=self.tcp_timeout)
                             used_tcp = True
-                        except (dns.exception.DNSException, OSError) as exc:
+                        # **EOFError も捕まえる。** 相手が TCP の接続を応答の
+                        # 途中で閉じると、dnspython は OSError ではなく
+                        # EOFError("EOF") を出す。2026-12-04 の米国の再試行は
+                        # これが1件出ただけで P2 全体が落ちた（41 分の CT の
+                        # 候補集めが捨てられ、前の試行の候補で gold が書かれた）
+                        except (dns.exception.DNSException, OSError, EOFError) as exc:
                             self._bump("tcp_failed")
                             self._bump("failures")
                             self._note_error("TRUNCATED_TCP_UNAVAILABLE", str(exc)[:200])
