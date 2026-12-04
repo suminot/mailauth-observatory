@@ -12,106 +12,106 @@
 
 | 登録ドメイン | 件数 | 連続月 | 例 |
 |---|---|---|---|
-| `exacttarget.com` | 40 | 1 | `reply.s11.exacttarget.com`, `reply-mx.s6.exacttarget.com`, `reply.s13.exacttarget.com` |
+| `exacttarget.com` | 179 | 1 | `inbound-reply.s7.exacttarget.com`, `reply.s11.exacttarget.com`, `reply.s10.exacttarget.com` |
+| `amazonses.com` | 79 | 1 | `feedback-smtp.us-east-1.amazonses.com`, `feedback-smtp.ap-south-1.amazonses.com`, `feedback-smtp.us-west-2.amazonses.com` |
+| `cscdns.net` | 71 | 1 | `custmx.cscdns.net` |
+| `arsmtp.com` | 62 | 1 | `alpinereit-com.mx2.arsmtp.com`, `alpinereit-com.mx1.arsmtp.com`, `koss.com.2.arsmtp.com` |
+| `thalesgroup.com` | 54 | 1 | `mx02.thalesgroup.com`, `mx01.thalesgroup.com` |
+| `gpphosted.com` | 38 | 1 | `mxb-00336402.gslb.gpphosted.com`, `mxa-00336402.gslb.gpphosted.com`, `mxa-00588301.gslb.gpphosted.com` |
+| `sherwin.com` | 36 | 1 | `emhost61.sherwin.com`, `emhost63.sherwin.com`, `emhost62.sherwin.com` |
+| `registrar-servers.com` | 35 | 1 | `eforward3.registrar-servers.com`, `eforward5.registrar-servers.com`, `eforward1.registrar-servers.com` |
 | `open.ch` | 33 | 1 | `mx14.ubs.open.ch`, `mx13.ubs.open.ch`, `mx12.ubs.open.ch` |
-| `cscdns.net` | 15 | 1 | `custmx.cscdns.net` |
-| `arsmtp.com` | 14 | 1 | `zevia.com.1.0001.arsmtp.com`, `zevia.com.2.0001.arsmtp.com`, `vcel-com.mx1.arsmtp.com` |
-| `amazonses.com` | 11 | 1 | `feedback-smtp.us-west-2.amazonses.com`, `feedback-smtp.us-east-1.amazonses.com`, `feedback-smtp.ap-northeast-2.amazonses.com` |
-| `gpphosted.com` | 6 | 1 | `mxa-009e9301.gslb.gpphosted.com`, `mxb-009e9301.gslb.gpphosted.com`, `mxa-008dde01.gslb.gpphosted.com` |
+| `en25.com` | 28 | 1 | `s1472843.m.en25.com`, `s2064197708.m.en25.com`, `s2043916594.m.en25.com` |
+| `sparkpostmail.com` | 26 | 1 | `smtp.sparkpostmail.com`, `smtp.eu.sparkpostmail.com`, `rx1.sparkpostmail.com` |
+| `sendgrid.net` | 22 | 1 | `mx2.sendgrid.net` |
+| `netnames.net` | 18 | 1 | `relay1.netnames.net`, `relay2.netnames.net` |
+| `epsl1.com` | 17 | 1 | `pmx1.epsl1.com` |
+| `huntington-bank.com` | 16 | 1 | `gw4net.huntington-bank.com`, `gw1net.huntington-bank.com`, `gw3net.huntington-bank.com` |
+| `fresenius.de` | 15 | 1 | `mgw5.fresenius.de`, `mgw6.fresenius.de`, `mgw4.fresenius.de` |
+| `documatix.com` | 14 | 1 | `email2.documatix.com`, `email1.documatix.com` |
+| `adobe.com` | 13 | 1 | `inbound.campaign.adobe.com` |
+| `amazon.com` | 12 | 1 | `amazon-smtp.amazon.com`, `smtp-2102.amazon.com`, `smtp-0102.amazon.com` |
+| `hertz.com` | 12 | 1 | `htcppmx01.hertz.com`, `htcppmx02.hertz.com`, `hccppmx02.hertz.com` |
+| `metlife.com` | 12 | 1 | `mx1.metlife.com`, `mx2.metlife.com` |
+| `paypalcorp.com` | 12 | 1 | `mx1.paypalcorp.com`, `mx2.paypalcorp.com` |
+| `oraclecloud.com` | 11 | 1 | `imh.rsys116ha.origin.responsys.ocs.oraclecloud.com`, `imh.rsys134.origin.responsys.ocs.oraclecloud.com`, `imh.rsys120.origin.responsys.ocs.oraclecloud.com` |
+| `chinaemail.cn` | 10 | 1 | `mxbjm.chinaemail.cn`, `mxabjm.chinaemail.cn`, `mx102y.chinaemail.cn` |
+| `adobe.net` | 9 | 1 | `va7.feedback.adobe.net`, `va.mx.mseme.adobe.net`, `va6.feedback.adobe.net` |
+| `assurant.com` | 8 | 1 | `ord3appcp001.assurant.com`, `ord3appcp003.assurant.com`, `atl0appcp005.assurant.com` |
+| `carters.com` | 8 | 1 | `mail1.carters.com`, `mail0.carters.com`, `mail5.carters.com` |
+| `ctripgslb.net` | 8 | 1 | `mx2.tripmail.geo.ctripgslb.net`, `mx1.tripmail.geo.ctripgslb.net`, `mx2.ctripmail.geo.ctripgslb.net` |
+| `ec-messenger.com` | 8 | 1 | `mx02.muc.ec-messenger.com`, `mx07.muc.ec-messenger.com`, `mx01.muc.ec-messenger.com` |
+| `google.com` | 8 | 1 | `gmr-smtp-in.l.google.com`, `alt3.gmr-smtp-in.l.google.com`, `alt4.gmr-smtp-in.l.google.com` |
+| `h-email.net` | 8 | 1 | `mail.h-email.net` |
+| `himax.com.tw` | 8 | 1 | `hx-imss03.himax.com.tw`, `hx-imss01.himax.com.tw` |
+| `messagegears.net` | 8 | 1 | `inbound2.messagegears.net`, `inbound1.messagegears.net` |
+| `msgfocus.com` | 8 | 1 | `mx-1.msgfocus.com`, `mx-2.msgfocus.com` |
+| `n-able.com` | 8 | 1 | `mx4-eu.n-able.com`, `mx1-us.n-able.com`, `mx3-eu.n-able.com` |
+| `netease.com` | 8 | 1 | `qiye163mx01.mxmail.netease.com`, `qiye163mx02.mxmail.netease.com`, `163mx03.mxmail.netease.com` |
+| `shortest-route.com` | 8 | 1 | `mx02.h.shortest-route.com`, `mx01.h.shortest-route.com`, `mx03.h.shortest-route.com` |
+| `spaceship.net` | 8 | 1 | `mx1.efwd.spaceship.net`, `mx2.efwd.spaceship.net` |
+| `yahoodns.net` | 8 | 1 | `mx-biz.mail.am0.yahoodns.net`, `mx-rogers.mail.am0.yahoodns.net`, `mx-att.mail.am0.yahoodns.net` |
+| `icoremail.net` | 7 | 1 | `mx2.c5.icoremail.net`, `mx.c5.icoremail.net`, `mx3.c5.icoremail.net` |
+| `idp365.net` | 7 | 1 | `mail.idp365.net` |
+| `caci.com` | 6 | 1 | `mailserver03a.caci.com`, `mailserver02b.caci.com`, `mailserver03b.caci.com` |
+| `dotdigital.com` | 6 | 1 | `r2-smtp-in-2.dotdigital.com`, `r2-smtp-in-1.dotdigital.com` |
+| `dotmailer.co.uk` | 6 | 1 | `r1-smtp-in-2.dotmailer.co.uk`, `r1-smtp-in-1.dotmailer.co.uk` |
+| `easydns.com` | 6 | 1 | `mx-caprica.easydns.com`, `mx-capricab.easydns.com` |
+| `emarsys.net` | 6 | 1 | `return0.emarsys.net`, `return1.emarsys.net` |
+| `mailguard.com.au` | 6 | 1 | `filter3.kaziat-1.mailguard.com.au`, `filter2.kaziat-1.mailguard.com.au`, `filter1.kaziat-1.mailguard.com.au` |
 | `name.com` | 6 | 1 | `mx6.name.com`, `mx8.name.com`, `mx5.name.com` |
+| `ptx.hk` | 6 | 1 | `mx.ptx.hk`, `mx2.ptx.hk` |
+| `rcimx.net` | 6 | 1 | `pedevco.com.mx2.bizcom.rcimx.net`, `pedevco.com.mx1.bizcom.rcimx.net`, `calmainefoods.com.mx2.netdoor.rcimx.net` |
+| `unilever.com` | 6 | 1 | `relay1.unilever.com`, `relay21.unilever.com`, `relay23.unilever.com` |
+| `apple.com` | 5 | 1 | `mx-in-mdn.apple.com`, `mx-in-vib.apple.com`, `mx-in.g.apple.com` |
+| `b2b-mail.net` | 5 | 1 | `est-mta.b2b-mail.net` |
 | `cytanet.com.cy` | 5 | 1 | `mx3.cytanet.com.cy`, `mx4.cytanet.com.cy`, `mx2.cytanet.com.cy` |
-| `en25.com` | 5 | 1 | `s154878491.m.en25.com`, `s507163351.m.en25.com`, `s672.m.en25.com` |
-| `sendgrid.net` | 5 | 1 | `mx2.sendgrid.net` |
+| `dnsassurance.com` | 5 | 1 | `mx.dnsassurance.com` |
+| `flowmailer.net` | 5 | 1 | `return.flowmailer.net` |
+| `lmco.com` | 5 | 1 | `mailfi05.lmco.com`, `mailfi03.lmco.com`, `mailfi06.lmco.com` |
+| `nnithosting.com` | 5 | 1 | `smtp-bouncer.nnithosting.com` |
+| `outlook.com` | 5 | 1 | `outlook-com.olc.protection.outlook.com` |
+| `1and1.com` | 4 | 1 | `mx01.1and1.com`, `mx00.1and1.com` |
 | `accessabacus.com` | 4 | 1 | `mailgwsf01.accessabacus.com`, `mailgwsf02.accessabacus.com`, `mailgwny01.accessabacus.com` |
-| `adobe.com` | 4 | 1 | `inbound.campaign.adobe.com` |
 | `antispamcloud.com` | 4 | 1 | `filter30.antispamcloud.com`, `filter40.antispamcloud.com`, `filter10.antispamcloud.com` |
+| `atomicdata.com` | 4 | 1 | `mail-canterburypark-com.60.amf2.atomicdata.com`, `mail-canterburypark-com.20.amf2.atomicdata.com`, `canterburypark-com.20.amf2.atomicdata.com` |
+| `biz-email.net` | 4 | 1 | `cnc.biz-email.net`, `mail.biz-email.net` |
+| `bnt.com` | 4 | 1 | `filtmx2.bnt.com`, `filtmx1.bnt.com` |
 | `byside.com` | 4 | 1 | `mta040.out02.byside.com`, `mta042.out02.byside.com`, `mta041.out02.byside.com` |
-| `carters.com` | 4 | 1 | `mail1.carters.com`, `mail5.carters.com`, `mail6.carters.com` |
-| `chinaemail.cn` | 4 | 1 | `mxbjm.chinaemail.cn`, `mxabjm.chinaemail.cn`, `mx102y.chinaemail.cn` |
-| `documatix.com` | 4 | 1 | `email2.documatix.com`, `email1.documatix.com` |
-| `emarsys.net` | 4 | 1 | `return0.emarsys.net`, `return1.emarsys.net` |
-| `himax.com.tw` | 4 | 1 | `hx-imss03.himax.com.tw`, `hx-imss01.himax.com.tw` |
+| `carrierzone.com` | 4 | 1 | `mx1c40.carrierzone.com`, `mx2c40.carrierzone.com`, `mx3c40.carrierzone.com` |
+| `cloudfilter.net` | 4 | 1 | `att-um-west.mx.a.cloudfilter.net`, `att-um-east.mx.a.cloudfilter.net`, `chr-west.mx.a.cloudfilter.net` |
+| `coned.com` | 4 | 1 | `m3.coned.com`, `m4.coned.com`, `m5.coned.com` |
+| `corpmailsvcs.com` | 4 | 1 | `mail10.corpmailsvcs.com`, `mail2.corpmailsvcs.com`, `mail1.corpmailsvcs.com` |
+| `disney.com` | 4 | 1 | `generalsmtp.disney.com` |
+| `dotmailer.com` | 4 | 1 | `r2-smtp-in-2.dotmailer.com`, `r2-smtp-in-1.dotmailer.com` |
+| `driftmail.net` | 4 | 1 | `smtp2.driftmail.net`, `smtp.driftmail.net` |
+| `earthlink-vadesecure.net` | 4 | 1 | `mx03.earthlink-vadesecure.net`, `mx04.earthlink-vadesecure.net`, `mx01.earthlink-vadesecure.net` |
+| `email-od.com` | 4 | 1 | `mxbsg01.email-od.com`, `mxbh01.email-od.com` |
+| `estee.com` | 4 | 1 | `gb-mnc-mxsedg01.gb.estee.com`, `gb-slo-mxsedg01.gb.estee.com`, `gb-slo-mxsedg02.gb.estee.com` |
+| `everycloudtech.us` | 4 | 1 | `mx103.everycloudtech.us`, `mx102.everycloudtech.us`, `mx104.everycloudtech.us` |
+| `gandi.net` | 4 | 1 | `spool.mail.gandi.net`, `fb.mail.gandi.net` |
+| `greenradar.com` | 4 | 1 | `amtdigital-net.mail.dr.greenradar.com`, `amtdigital-net.mail.hk.greenradar.com`, `amtdinc-com.mail.hk.greenradar.com` |
+| `klarna.com` | 4 | 1 | `mxz1.klarna.com`, `mxz3.klarna.com`, `mxz2.klarna.com` |
+| `kykmar.gr` | 4 | 1 | `mail2.kykmar.gr`, `mail4.kykmar.gr`, `mail3.kykmar.gr` |
+| `mailcontrol.com` | 4 | 1 | `cust49705-2.in.mailcontrol.com`, `cust49705-1.in.mailcontrol.com`, `cust70634-2.in.mailcontrol.com` |
+| `mailprotect.be` | 4 | 1 | `mx.backup.mailprotect.be`, `mx.mailprotect.be` |
+| `monopost.com` | 4 | 1 | `mailin1eu.monopost.com`, `mailin1us.monopost.com` |
+| `morganstanley.com` | 4 | 1 | `mx1.morganstanley.com`, `mx2.morganstanley.com`, `mx3.morganstanley.com` |
+| `mxsmtp.com` | 4 | 1 | `mail3.mxsmtp.com`, `mail2.mxsmtp.com`, `mail1.mxsmtp.com` |
+| `navercorp.com` | 4 | 1 | `mx1.navercorp.com`, `mx2.navercorp.com` |
+| `on-nets.com` | 4 | 1 | `smtpedgee.on-nets.com`, `smtpedgeb.on-nets.com`, `smtpedgec.on-nets.com` |
 | `one.com` | 4 | 1 | `mx3.pub.mailpod11-cph3.one.com`, `mx4.pub.mailpod11-cph3.one.com`, `mx1.pub.mailpod11-cph3.one.com` |
-| `rcimx.net` | 4 | 1 | `calmainefoods.com.mx2.netdoor.rcimx.net`, `calmainefoods.com.mx4.netdoor.rcimx.net`, `calmainefoods.com.mx3.netdoor.rcimx.net` |
+| `pingan.com.cn` | 4 | 1 | `mx8.pingan.com.cn`, `mx5.pingan.com.cn`, `mx4.pingan.com.cn` |
+| `pjc.com` | 4 | 1 | `escml234z.pjc.com`, `escml233z.pjc.com`, `ny5ml002z.pjc.com` |
+| `pnshs.com` | 4 | 1 | `ipesa202.pnshs.com`, `ipesa01.pnshs.com`, `ipesa02.pnshs.com` |
+| `serverdata.net` | 4 | 1 | `east.smtp.mx.o365.serverdata.net` |
+| `stifel.com` | 4 | 1 | `smtp.gslb.stifel.com` |
+| `titanhq.com` | 4 | 1 | `keytronic-mx2.titanhq.com`, `keytronic-mx1.titanhq.com`, `thejoint-mx1.titanhq.com` |
 | `vingroup.net` | 4 | 1 | `mail-in1.vingroup.net`, `mail-in3.vingroup.net`, `mail-in4.vingroup.net` |
-| `adobe.net` | 3 | 1 | `va.mx.mseme.adobe.net`, `va7.feedback.adobe.net` |
-| `healthsouth.com` | 3 | 1 | `hpp2.healthsouth.com`, `hpp4.healthsouth.com`, `hpp3.healthsouth.com` |
-| `mailanyone.net` | 3 | 1 | `ithmines-com.mx2-us.mailanyone.net`, `ithmines-com.mx1-us.mailanyone.net`, `ithmines-com.mx3-us.mailanyone.net` |
-| `mailspamprotection.com` | 3 | 1 | `mx20.mailspamprotection.com`, `mx10.mailspamprotection.com`, `mx30.mailspamprotection.com` |
-| `mkt1216.com` | 3 | 1 | `mail1416.klickcommunications.mkt1216.com`, `reply.mkt1216.com`, `reply.klickcommunications.mkt1216.com` |
-| `vul.com` | 3 | 1 | `smtprelay01.vul.com`, `bhmsmtprelay.vul.com`, `smtprelay.vul.com` |
-| `1and1.com` | 2 | 1 | `mx00.1and1.com`, `mx01.1and1.com` |
-| `asthosting.nl` | 2 | 1 | `smtp1.asthosting.nl`, `smtp2.asthosting.nl` |
-| `b2b-mail.net` | 2 | 1 | `est-mta.b2b-mail.net` |
-| `bbandt.com` | 2 | 1 | `mail1.bbandt.com`, `mail3.bbandt.com` |
-| `cclind.com` | 2 | 1 | `mail2.cclind.com`, `mail1.cclind.com` |
-| `coat.com` | 2 | 1 | `mailhost4.coat.com`, `mailhost3.coat.com` |
-| `dotdigital.com` | 2 | 1 | `r2-smtp-in-1.dotdigital.com`, `r2-smtp-in-2.dotdigital.com` |
-| `dotmailer.co.uk` | 2 | 1 | `r1-smtp-in-2.dotmailer.co.uk`, `r1-smtp-in-1.dotmailer.co.uk` |
-| `dotmailer.com` | 2 | 1 | `r2-smtp-in-1.dotmailer.com`, `r2-smtp-in-2.dotmailer.com` |
-| `driftmail.net` | 2 | 1 | `smtp2.driftmail.net`, `smtp.driftmail.net` |
-| `easydns.com` | 2 | 1 | `mx-caprica.easydns.com` |
-| `gandi.net` | 2 | 1 | `spool.mail.gandi.net`, `fb.mail.gandi.net` |
-| `greenradar.com` | 2 | 1 | `amtdinc-com.mail.hk.greenradar.com`, `amtdinc-com.mail.dr.greenradar.com` |
-| `kennametal.com` | 2 | 1 | `hqap100.kennametal.com`, `hqap101.kennametal.com` |
-| `mailprotect.be` | 2 | 1 | `mx.backup.mailprotect.be`, `mx.mailprotect.be` |
-| `mbox.net` | 2 | 1 | `mx.ct.mbox.net` |
-| `mkt3279.com` | 2 | 1 | `reply.mkt3279.com`, `reply.klickcommunications.mkt3279.com` |
-| `mkt3347.com` | 2 | 1 | `mail2751.rossstoresinc.mkt3347.com`, `reply.rossstoresinc.mkt3347.com` |
-| `mkt701.com` | 2 | 1 | `mail1286.silverpop.mkt701.com`, `reply.silverpop.mkt701.com` |
-| `mkt9175.com` | 2 | 1 | `reply.klickcommunications.mkt9175.com`, `mail8576.klickcommunications.mkt9175.com` |
-| `mkt9418.com` | 2 | 1 | `mail8819.klickcommunications.mkt9418.com`, `reply.klickcommunications.mkt9418.com` |
-| `monopost.com` | 2 | 1 | `mailin1eu.monopost.com`, `mailin1us.monopost.com` |
-| `msgfocus.com` | 2 | 1 | `mx-1.msgfocus.com`, `mx-2.msgfocus.com` |
-| `onesignal.email` | 2 | 1 | `mxb.onesignal.email`, `mxa.onesignal.email` |
-| `paypalcorp.com` | 2 | 1 | `mx1.paypalcorp.com`, `mx2.paypalcorp.com` |
-| `ptx.hk` | 2 | 1 | `mx2.ptx.hk`, `mx.ptx.hk` |
-| `pwrd.com` | 2 | 1 | `mx01.pwrd.com`, `mx02.pwrd.com` |
-| `sparkpostmail.com` | 2 | 1 | `smtp.sparkpostmail.com` |
-| `telus.com` | 2 | 1 | `dns1.cidc.telus.com`, `dns2.cidc.telus.com` |
-| `usa.net` | 2 | 1 | `mx.usa.net` |
-| `virtualhosting.hk` | 2 | 1 | `fosse.virtualhosting.hk` |
-| `yahoodns.net` | 2 | 1 | `mx-biz.mail.am0.yahoodns.net` |
-| `zetaglobal.net` | 2 | 1 | `mail.ralphlauren.com.mx1.bm16.maas.zetaglobal.net`, `mail.ralphlauren.com.mx2.bm16.maas.zetaglobal.net` |
-| `zohomail.com` | 2 | 1 | `mx2.zohomail.com`, `mx.zohomail.com` |
-| `163.com` | 1 | 1 | `mx.groups.163.com` |
-| `akereon.net` | 1 | 1 | `kimon.akereon.net` |
-| `alaskaair.com` | 1 | 1 | `aag.alaskaair.com` |
-| `aliyun.com` | 1 | 1 | `mxdm-eu-central-1.aliyun.com` |
-| `ascent360.org` | 1 | 1 | `mail7886.email.ascent360.org` |
-| `barak.net.il` | 1 | 1 | `mailin.barak.net.il` |
-| `bigfootinteractive.com` | 1 | 1 | `arm.bigfootinteractive.com` |
-| `bp01.net` | 1 | 1 | `email.wtwco.com.mail-in.bp01.net` |
-| `brightspace.com` | 1 | 1 | `gourmand.brightspace.com` |
-| `britemoon.com` | 1 | 1 | `qinb1.britemoon.com` |
-| `catocorp.com` | 1 | 1 | `smtp01.catocorp.com` |
-| `ccsnet.net` | 1 | 1 | `barracuda.ccsnet.net` |
-| `communitywestbank.com` | 1 | 1 | `mail.communitywestbank.com` |
-| `engagelab.com` | 1 | 1 | `mx1.engagelab.com` |
-| `epsl1.com` | 1 | 1 | `pmx1.epsl1.com` |
-| `euroweb.sk` | 1 | 1 | `mail.euroweb.sk` |
-| `feishu.cn` | 1 | 1 | `m1.feishu.cn` |
-| `hubapi.com` | 1 | 1 | `mx.hubapi.com` |
-| `icoremail.net` | 1 | 1 | `mx-haidilao-com.icoremail.net` |
-| `klaviyodns.com` | 1 | 1 | `mx.klaviyodns.com` |
-| `litesrv.io` | 1 | 1 | `mail.litesrv.io` |
-| `mailchimpapp.net` | 1 | 1 | `inbound-mx1.mailchimpapp.net` |
-| `mkt10400.com` | 1 | 1 | `reply.klickcommunications.mkt10400.com` |
-| `mkt1286.com` | 1 | 1 | `mail1486.silverpop.mkt1286.com` |
-| `mkt1289.com` | 1 | 1 | `mail1489.silverpop.mkt1289.com` |
-| `mkt3330.com` | 1 | 1 | `mail2734.silverpop.mkt3330.com` |
-| `mkt689.com` | 1 | 1 | `mail1274.silverpop.mkt689.com` |
-| `mkt8307.com` | 1 | 1 | `reply.klickcommunications.mkt8307.com` |
-| `mktomail.com` | 1 | 1 | `em-sj-77.mktomail.com` |
-| `niagahoster.com` | 1 | 1 | `srv167.niagahoster.com` |
-| `nw000.com` | 1 | 1 | `mx.nw000.com` |
-| `outlook.com` | 1 | 1 | `outlook-com.olc.protection.outlook.com` |
-| `paubox.com` | 1 | 1 | `mx.paubox.com` |
-| `reliancepetroleum.com.au` | 1 | 1 | `ironmail.reliancepetroleum.com.au` |
-| `sendio.com` | 1 | 1 | `mannatech.sendio.com` |
-| `slgnt.us` | 1 | 1 | `mx1.slgnt.us` |
-| `stifel.com` | 1 | 1 | `smtp.gslb.stifel.com` |
-| `subscribermail.com` | 1 | 1 | `inmx1.subscribermail.com` |
+| `zetaglobal.net` | 4 | 1 | `mail.ralphlauren.com.mx1.bm16.maas.zetaglobal.net`, `mail.ralphlauren.com.mx2.bm16.maas.zetaglobal.net`, `email.columbia.com.mx2.bm16.maas.zetaglobal.net` |
+| `bhi-net.com` | 3 | 1 | `msgabzasg01.bhi-net.com`, `msghouasg01.bhi-net.com`, `msghouasg02.bhi-net.com` |
+| `dnsmadeeasy.com` | 3 | 1 | `mx2.dnsmadeeasy.com`, `mx3.dnsmadeeasy.com`, `mx1.dnsmadeeasy.com` |
+| `eemms.net` | 3 | 1 | `mx.eemms.net` |
 
 - P6 の未知ホスト一覧が上限 100 件に達している。**一覧に無いホストが残っている**（頻度の低いものが切れている）
 
