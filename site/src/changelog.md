@@ -3,7 +3,7 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-12-04T18:51:50+00:00）。
+この一覧は `mailauth changelog` が生成している（2026-12-04T22:39:29+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
 
@@ -22,7 +22,7 @@
 - `p6_infer` の mailauth: `(なし)` → `0.1.0`
 - `p8_publish` の mailauth: `(なし)` → `0.1.0`
 - `p8_publish` の publisher: `(なし)` → `1.0.0`
-- `p1_population` の設定が変わった （(なし) → `sha256:6558e0840b1f…`）
+- `p1_population` の設定が変わった （(なし) → `sha256:953f8cfa0d82…`）
 - `p2_candidates` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
 - `p3_domains` の設定が変わった （(なし) → `sha256:7053a6d2726e…`）
 - `p4_measure` の設定が変わった （(なし) → `sha256:14eab23a7290…`）
@@ -79,6 +79,17 @@
 | jp-nikkei225-group | dkim_detected_domains | 99 | 82 | -17 |
 | jp-nikkei225-group | parked_hardened | 0 | 1 | +1 |
 | jp-nikkei225-group | parked_neglected | 47 | 45 | -2 |
+| us-all-listed | total_entities | 5254 | 5230 | -24 |
+| us-all-listed | total_domains | 9739 | 9502 | -237 |
+| us-all-listed | observed_domains | 9739 | 9502 | -237 |
+| us-all-listed | entities_with_domains | 5200 | 5174 | -26 |
+| us-all-listed | spf_adopted_domains | 7404 | 7281 | -123 |
+| us-all-listed | dmarc_adopted_domains | 6694 | 6616 | -78 |
+| us-all-listed | dmarc_enforced_domains | 5113 | 5132 | +19 |
+| us-all-listed | enforced_reject_domains | 3105 | 3137 | +32 |
+| us-all-listed | dkim_detected_domains | 4938 | 4917 | -21 |
+| us-all-listed | parked_hardened | 114 | 73 | -41 |
+| us-all-listed | parked_neglected | 1708 | 1608 | -100 |
 
 - 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
 
