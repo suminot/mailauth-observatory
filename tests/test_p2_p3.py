@@ -620,6 +620,35 @@ def test_tcp_failure_is_reported_as_not_observed(monkeypatch):
     assert r.stats["tcp_failed"] == 1
 
 
+def test_TCP_の接続を相手が途中で閉じても_落ちずに不明として返す(monkeypatch):
+    """dnspython は、TCP の応答の途中で接続を閉じられると OSError ではなく
+    EOFError("EOF") を出す。2026-12-04 の米国の再試行は、これ1件で P2 全体が
+    落ちた。**1件の名前のために母集団の候補集めを捨てない。**
+    """
+    import dns.flags
+    import dns.message
+
+    from mailauth import resolver as resolver_mod
+
+    truncated = dns.message.make_response(dns.message.make_query("big.example", "TXT"))
+    truncated.flags |= dns.flags.TC
+
+    monkeypatch.setattr(resolver_mod.dns.query, "udp", lambda *a, **k: truncated)
+    monkeypatch.setattr(
+        resolver_mod.dns.query,
+        "tcp",
+        lambda *a, **k: (_ for _ in ()).throw(EOFError("EOF")),
+    )
+
+    r = resolver_mod.DnsResolver(nameservers=["203.0.113.1"], qps=0)
+    answer = r.query("big.example", "TXT")
+
+    assert answer.observed is False
+    assert answer.record_present is None
+    assert answer.rcode == "TRUNCATED_TCP_UNAVAILABLE"
+    assert r.stats["tcp_failed"] == 1
+
+
 def test_nxdomain_and_nodata_are_observed_not_failures(monkeypatch):
     """NXDOMAIN と NODATA は確定結果。リトライもしない。"""
     import dns.message

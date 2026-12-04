@@ -1486,3 +1486,43 @@ def test_DKIM_未検出のうち_domainkey_の配下に名前がある会社を�
     assert _agg(rows).evidence_dkim_hint_entities == 1
     assert _agg([_row(domain_id="d:3", mx_reachable=True, spf_sends=True)]
                 ).evidence_dkim_hint_entities is None
+
+
+def test_P2_が落ちた_run_からは_gold_を作らない():
+    """2026-12-04 の米国の再試行は P2 が EOFError で落ちたが、前の試行の P2 の
+    出力が残っていたので P3〜P8 が回り、前の月より分母が小さい gold が
+    公開された。**落ちた P2 は警告を書く前に止まるので、警告だけでは
+    見分けられない。** manifest の status を見る。
+    """
+    from mailauth.manifest import MANIFEST_FILENAME
+    from mailauth.p7_aggregate import TruncatedRunError
+    from mailauth.paths import phase_dir
+
+    ids = _write_entities({"1": 8, "2": 6})
+    _write_facts(ids)
+    _existing_gold(POP, total_domains=20)
+    path = phase_dir(RUN, "p2_candidates") / MANIFEST_FILENAME
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"status": "failed", "error": "EOFError: EOF", "warnings": []}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(TruncatedRunError, match="P2_FAILED"):
+        run_p7(run_id=RUN)
+    # **書いていない。** 前の数字がそのまま残る
+    assert _gold("stats_overall.parquet").iloc[0]["total_domains"] == 20
+
+
+def test_P2_が通っていれば_status_を理由に止めない():
+    from mailauth.manifest import MANIFEST_FILENAME
+    from mailauth.paths import phase_dir
+
+    ids = _write_entities({"1": 8, "2": 6})
+    _write_facts(ids)
+    path = phase_dir(RUN, "p2_candidates") / MANIFEST_FILENAME
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"status": "partial", "warnings": []}), encoding="utf-8")
+
+    run_p7(run_id=RUN)
+    assert _gold("stats_overall.parquet").iloc[0]["total_domains"] == 14
