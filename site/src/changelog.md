@@ -3,7 +3,7 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-12-03T20:34:32+00:00）。
+この一覧は `mailauth changelog` が生成している（2026-12-04T08:34:01+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
 
@@ -45,16 +45,16 @@
 | jp-all-listed | parked_hardened | 12 | 22 | +10 |
 | jp-all-listed | parked_neglected | 537 | 1352 | +815 |
 | jp-all-listed-group | total_entities | 1277 | 1282 | +5 |
-| jp-all-listed-group | total_domains | 1620 | 1387 | -233 |
-| jp-all-listed-group | observed_domains | 1620 | 1387 | -233 |
-| jp-all-listed-group | entities_with_domains | 1274 | 1281 | +7 |
-| jp-all-listed-group | spf_adopted_domains | 1299 | 1158 | -141 |
-| jp-all-listed-group | dmarc_adopted_domains | 906 | 831 | -75 |
+| jp-all-listed-group | total_domains | 1620 | 1396 | -224 |
+| jp-all-listed-group | observed_domains | 1620 | 1396 | -224 |
+| jp-all-listed-group | entities_with_domains | 1274 | 1280 | +6 |
+| jp-all-listed-group | spf_adopted_domains | 1299 | 1164 | -135 |
+| jp-all-listed-group | dmarc_adopted_domains | 906 | 836 | -70 |
 | jp-all-listed-group | dmarc_enforced_domains | 228 | 194 | -34 |
 | jp-all-listed-group | enforced_reject_domains | 97 | 85 | -12 |
-| jp-all-listed-group | dkim_detected_domains | 602 | 553 | -49 |
+| jp-all-listed-group | dkim_detected_domains | 602 | 557 | -45 |
 | jp-all-listed-group | parked_hardened | 3 | 6 | +3 |
-| jp-all-listed-group | parked_neglected | 242 | 160 | -82 |
+| jp-all-listed-group | parked_neglected | 242 | 162 | -80 |
 | jp-nikkei225 | total_domains | 835 | 2091 | +1256 |
 | jp-nikkei225 | observed_domains | 835 | 2091 | +1256 |
 | jp-nikkei225 | entities_with_domains | 224 | 225 | +1 |
@@ -66,8 +66,8 @@
 | jp-nikkei225 | parked_hardened | 3 | 9 | +6 |
 | jp-nikkei225 | parked_neglected | 168 | 972 | +804 |
 | jp-nikkei225-group | total_entities | 222 | 224 | +2 |
-| jp-nikkei225-group | total_domains | 273 | 239 | -34 |
-| jp-nikkei225-group | observed_domains | 273 | 239 | -34 |
+| jp-nikkei225-group | total_domains | 273 | 240 | -33 |
+| jp-nikkei225-group | observed_domains | 273 | 240 | -33 |
 | jp-nikkei225-group | entities_with_domains | 221 | 224 | +3 |
 | jp-nikkei225-group | spf_adopted_domains | 215 | 185 | -30 |
 | jp-nikkei225-group | dmarc_adopted_domains | 171 | 144 | -27 |
@@ -75,7 +75,7 @@
 | jp-nikkei225-group | enforced_reject_domains | 31 | 24 | -7 |
 | jp-nikkei225-group | dkim_detected_domains | 99 | 82 | -17 |
 | jp-nikkei225-group | parked_hardened | 0 | 1 | +1 |
-| jp-nikkei225-group | parked_neglected | 47 | 44 | -3 |
+| jp-nikkei225-group | parked_neglected | 47 | 45 | -2 |
 
 - 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
 

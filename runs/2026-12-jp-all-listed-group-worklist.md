@@ -20,7 +20,7 @@
 | `inet-jp.com` | 5 | 1 | `mxvc25.inet-jp.com`, `mxvc23.inet-jp.com`, `mxvc38.inet-jp.com` |
 | `bit-drive.ne.jp` | 4 | 1 | `vcgws4.bit-drive.ne.jp`, `vcgwp2.bit-drive.ne.jp`, `vcgwp1.bit-drive.ne.jp` |
 | `ddreams.jp` | 4 | 1 | `mail-swp2.ddreams.jp`, `mail-swp1.ddreams.jp`, `mail-sg1.ddreams.jp` |
-| `fsi.ne.jp` | 3 | 1 | `sagw.fsi.ne.jp`, `argw.fsi.ne.jp` |
+| `fsi.ne.jp` | 4 | 1 | `sagw.fsi.ne.jp`, `argw.fsi.ne.jp` |
 | `hetemail.jp` | 3 | 1 | `mx.hetemail.jp` |
 | `mitene.jp` | 3 | 1 | `mx.mitene.jp`, `mx-1.mitene.jp`, `mx-0.mitene.jp` |
 | `msaas.jp` | 3 | 1 | `mail-mgcm.msaas.jp`, `mail-mgcm04.msaas.jp` |
