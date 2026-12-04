@@ -32,6 +32,10 @@ dependencies = [
 [project.optional-dependencies]
 console = [
     "fastapi>=0.110",
+    # **1.46 は get_logger の引数をキーワード専用に変えた。** fastapi 0.165.1 の
+    # telemetry は位置引数で呼ぶので、コンソールへの要求がすべて TypeError で
+    # 落ちる（2026-12-04 の CI で 41 件）。fastapi 側が直ったら外す
+    "opentelemetry-api<1.46",
     "uvicorn[standard]>=0.29",
     "duckdb>=0.10",
 ]
