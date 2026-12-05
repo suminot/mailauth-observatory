@@ -3,7 +3,7 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-12-05T09:46:22+00:00）。
+この一覧は `mailauth changelog` が生成している（2026-12-05T10:39:38+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
 
@@ -45,13 +45,13 @@
 | jp-all-listed | parked_hardened | 12 | 22 | +10 |
 | jp-all-listed | parked_neglected | 537 | 1352 | +815 |
 | jp-all-listed-group | total_entities | 1277 | 1282 | +5 |
-| jp-all-listed-group | total_domains | 1620 | 1643 | +23 |
-| jp-all-listed-group | observed_domains | 1620 | 1643 | +23 |
-| jp-all-listed-group | entities_with_domains | 1274 | 1281 | +7 |
-| jp-all-listed-group | spf_adopted_domains | 1299 | 1326 | +27 |
-| jp-all-listed-group | dmarc_adopted_domains | 906 | 962 | +56 |
-| jp-all-listed-group | dmarc_enforced_domains | 228 | 239 | +11 |
-| jp-all-listed-group | dkim_detected_domains | 602 | 616 | +14 |
+| jp-all-listed-group | total_domains | 1620 | 1646 | +26 |
+| jp-all-listed-group | observed_domains | 1620 | 1646 | +26 |
+| jp-all-listed-group | entities_with_domains | 1274 | 1280 | +6 |
+| jp-all-listed-group | spf_adopted_domains | 1299 | 1327 | +28 |
+| jp-all-listed-group | dmarc_adopted_domains | 906 | 964 | +58 |
+| jp-all-listed-group | dmarc_enforced_domains | 228 | 240 | +12 |
+| jp-all-listed-group | dkim_detected_domains | 602 | 617 | +15 |
 | jp-all-listed-group | parked_hardened | 3 | 6 | +3 |
 | jp-all-listed-group | parked_neglected | 242 | 237 | -5 |
 | jp-nikkei225 | total_domains | 835 | 2091 | +1256 |
