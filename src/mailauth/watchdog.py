@@ -21,6 +21,11 @@ import datetime as dt
 from dataclasses import dataclass, field
 
 ACTIVE = frozenset({"queued", "in_progress", "pending", "waiting", "requested"})
+#: 待ちの状態（queued など）のまま、これより長くたった実行は「動いている」と
+#: 数えない。2026-12-07 19:12 と 19:17 に頼んだ見張り役・補充が、ジョブを1つも
+#: 作られないまま queued で止まり、取り消しも削除も GitHub に断られた。
+#: これを動いていると数えると、見張り役は補充を二度と頼まない
+STALE_WAITING = dt.timedelta(hours=2)
 
 #: 補充がこれより長く起動していなければ頼む（CertSpotter の枠は1時間ごとに戻る）
 BACKFILL_GAP = dt.timedelta(minutes=50)
@@ -33,6 +38,18 @@ MONTHLY_DUE = {
 #: 同じ母集団を頼み直すのは、前に頼んでからこれだけ空けてから（落ち続ける実行を
 #: 頼み続けない）
 MONTHLY_RETRY_GAP = dt.timedelta(hours=12)
+#: 前の試行が**最後まで通ったのに** gold が無い母集団（公開前の点検で止めた月。
+#: たいていは CT の積み残し）は、もっと空ける。積み残しが減ったら CT の補充が
+#: 流し直しを頼むので、見張り役は保険にとどめる。2026-12-03〜04 は 12 時間ごとに
+#: 頼み直した米国が CT 不足で毎回止まり、そのたびに補充も止めていた
+MONTHLY_RETRY_GAP_WITHHELD = dt.timedelta(hours=36)
+
+
+def is_active(run: Run, now: dt.datetime) -> bool:
+    """動いている・動き出すはずの実行か。宙に浮いた待ちは数えない。"""
+    if run.status == "in_progress":
+        return True
+    return run.status in ACTIVE and now - run.created_at < STALE_WAITING
 
 
 @dataclass
@@ -76,7 +93,7 @@ def decide(
     actions: list[Action] = []
 
     backfill = [r for r in runs if r.workflow == "ct-backfill.yml"]
-    if not any(r.status in ACTIVE for r in backfill):
+    if not any(is_active(r, now) for r in backfill):
         last = max((r.created_at for r in backfill), default=None)
         if last is None or now - last > BACKFILL_GAP:
             ago = (
@@ -87,7 +104,7 @@ def decide(
                                   {"run_id": month}))
 
     monthly = [r for r in runs if r.workflow == "monthly.yml"]
-    if any(r.status in ACTIVE for r in monthly):
+    if any(is_active(r, now) for r in monthly):
         return actions  # 月次計測は1本ずつ。走っている間は頼まない
     start = dt.datetime.strptime(month + "-01", "%Y-%m-%d").replace(tzinfo=dt.UTC)
     for pop, due in MONTHLY_DUE.items():
@@ -96,8 +113,15 @@ def decide(
         if pop in gold_populations or now < start + due:
             continue
         tried = [r for r in monthly if f"{pop}.yaml" in r.title and month in r.title]
-        if tried and now - max(r.created_at for r in tried) < MONTHLY_RETRY_GAP:
-            continue
+        if tried:
+            last = max(tried, key=lambda r: r.created_at)
+            gap = (
+                MONTHLY_RETRY_GAP_WITHHELD
+                if last.status == "completed" and last.conclusion == "success"
+                else MONTHLY_RETRY_GAP
+            )
+            if now - last.created_at < gap:
+                continue
         actions.append(Action(
             "monthly.yml",
             f"{month} の {pop} の gold が無い（月初から {now - start} 経過）",

@@ -927,6 +927,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # **その月のグループ会社の gold がもうあれば頼まない。** 見張り役が米国を
+          # 頼み直すたびに、公開済みのグループ会社も測り直していた（2026-12-03〜04
+          # に3回）。その間は補充が止まり、米国の CT の積み残しも減らなかった。
+          # 月次計測は concurrency で1本ずつなので、この実行の作業木にある gold に
+          # グループ会社の行が無ければ、その月はまだ公開していない
+          G="gold/month=${{ steps.run.outputs.id }}/stats_overall.parquet"
+          if [ -f "$G" ] && python -c "
+          import sys, pyarrow.parquet as pq
+          t = pq.read_table(sys.argv[1], columns=['population_id'])
+          sys.exit(0 if 'jp-all-listed-group' in t.column('population_id').to_pylist() else 1)
+          " "$G"; then
+            echo "グループ会社の ${{ steps.run.outputs.id }} の gold はもうあるので、頼まなかった" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           gh workflow run monthly.yml --repo "$GITHUB_REPOSITORY" --ref main \
             -f run_id="${{ steps.run.outputs.id }}" \
             -f population=configs/populations/jp-all-listed-group.yaml \

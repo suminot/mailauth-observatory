@@ -2281,6 +2281,18 @@ def test_月初に頼まれた米国の後にグループ会社を頼む():
     assert 'run_id="${{ steps.run.outputs.id }}"' in step
 
 
+def test_グループ会社のgoldがもうある月は米国の後にグループ会社を頼まない():
+    """見張り役が米国を頼み直すたびに、公開済みのグループ会社も測り直していた
+    （2026-12-03〜04 に3回）。その間は補充が止まる。"""
+    text = (repo_root() / ".github/workflows/monthly.yml").read_text(encoding="utf-8")
+    step = text[text.index("- name: グループ会社の計測を頼む") :]
+    step = step[: step.index("- name:", 10)]
+    check = step.index("'jp-all-listed-group' in t.column('population_id')")
+    assert 'gold/month=${{ steps.run.outputs.id }}/stats_overall.parquet' in step
+    assert check < step.index("gh workflow run monthly.yml")
+    assert "exit 0" in step[check : step.index("gh workflow run monthly.yml")]
+
+
 def test_資格情報つきの確認も配り終わるまで待つ():
     """**認証なしの 401 は関数が返すので、中身より先に返る。**
 
@@ -2532,3 +2544,23 @@ def test_houjin_bangou_webapi_notice_is_always_published():
     cfg = load_yaml("configs/publish.yaml")
     for pops in ({"jp-all-listed"}, {"us-all-listed"}, {"jp-all-listed", "jp-all-listed-group"}):
         assert notice in attribution_for(pops, cfg), f"{sorted(pops)} の公開で第6条の一文が落ちる"
+
+
+@pytest.mark.parametrize(
+    "page",
+    ["data.md", "sectors.md", "platforms.md", "en/data.md", "en/sectors.md", "en/platforms.md"],
+)
+def test_月を選ぶページは計測していない月を黙って飛ばさない(page):
+    """月の選択肢は数字がある月だけを並べるので、計測しなかった月（2026-10 の
+    国内）が黙って消える。2026-12-03 に「10 月が見当たらない」と問われた。"""
+    text = (repo_root() / "site" / "src" / page).read_text(encoding="utf-8")
+    assert "components/months.js" in text
+    lang = "en" if page.startswith("en/") else "ja"
+    assert f'monthNotice(population, months, month, "{lang}")' in text
+
+
+def test_計測していない月の注記は日英そろっている():
+    text = (repo_root() / "site/src/components/months.js").read_text(encoding="utf-8")
+    assert "export function missingMonths" in text
+    assert "この母集団で計測していない月" in text
+    assert "Months with no measurement for this population" in text
