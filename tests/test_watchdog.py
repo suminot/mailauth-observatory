@@ -96,3 +96,52 @@ def test_見張り役は終わり際に次の見張り役を頼む():
     assert sleep + 10 * 60 < job["timeout-minutes"] * 60
     assert wf["concurrency"]["group"] == "watchdog"
     assert wf["concurrency"]["cancel-in-progress"] is False
+
+
+def test_宙に浮いた古い待ちは動いていると数えない():
+    """2026-12-07 19:17 の補充は、ジョブを作られないまま queued で8時間止まり、
+    取り消しも削除もできなかった。これを動いていると数えると補充を二度と頼まない。"""
+    runs = [_run("ct-backfill.yml", "completed", 70),
+            _run("ct-backfill.yml", "queued", 60 * 8)]
+    assert [a.workflow for a in _decide(runs)] == ["ct-backfill.yml"]
+    # 頼んだばかりの待ちは、これまでどおり動いていると数える
+    runs[1].created_at = NOW - dt.timedelta(minutes=5)
+    assert _decide(runs) == []
+
+
+def test_長く走っている実行は古くても動いていると数える():
+    runs = [_run("ct-backfill.yml", "in_progress", 60 * 5)]
+    assert _decide(runs) == []
+
+
+def test_宙に浮いた月次計測の待ちは月次計測を止めない():
+    runs = [_run("ct-backfill.yml", "in_progress", 1),
+            _run("monthly.yml", "queued", 60 * 8,
+                 "月次計測 2026-11 configs/populations/jp-all-listed.yaml")]
+    gold = {"jp-all-listed", "jp-all-listed-group"}
+    assert [a.inputs["population"] for a in _decide(runs, gold=gold)] == [
+        "configs/populations/us-all-listed.yaml"]
+
+
+def test_最後まで通ったのにgoldが無い母集団は36時間あけてから頼み直す():
+    """公開前の点検で止めた月（たいていは CT の積み残し）。積み残しが減れば補充が
+    流し直しを頼むので、見張り役は保険にとどめる（2026-12-03〜04 の米国）。"""
+    title = "月次計測 2026-11 configs/populations/us-all-listed.yaml"
+    withheld = Run(workflow="monthly.yml", status="completed", conclusion="success",
+                   created_at=NOW - dt.timedelta(hours=13), title=title)
+    runs = [_run("ct-backfill.yml", "in_progress", 1), withheld]
+    gold = {"jp-all-listed", "jp-all-listed-group"}
+    assert _decide(runs, gold=gold) == []
+    withheld.created_at = NOW - dt.timedelta(hours=37)
+    assert [a.inputs["population"] for a in _decide(runs, gold=gold)] == [
+        "configs/populations/us-all-listed.yaml"]
+
+
+def test_落ちた試行は12時間で頼み直す():
+    title = "月次計測 2026-11 configs/populations/us-all-listed.yaml"
+    failed = Run(workflow="monthly.yml", status="completed", conclusion="failure",
+                 created_at=NOW - dt.timedelta(hours=13), title=title)
+    runs = [_run("ct-backfill.yml", "in_progress", 1), failed]
+    gold = {"jp-all-listed", "jp-all-listed-group"}
+    assert [a.inputs["population"] for a in _decide(runs, gold=gold)] == [
+        "configs/populations/us-all-listed.yaml"]

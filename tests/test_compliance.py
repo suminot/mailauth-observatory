@@ -2281,6 +2281,18 @@ def test_月初に頼まれた米国の後にグループ会社を頼む():
     assert 'run_id="${{ steps.run.outputs.id }}"' in step
 
 
+def test_グループ会社のgoldがもうある月は米国の後にグループ会社を頼まない():
+    """見張り役が米国を頼み直すたびに、公開済みのグループ会社も測り直していた
+    （2026-12-03〜04 に3回）。その間は補充が止まる。"""
+    text = (repo_root() / ".github/workflows/monthly.yml").read_text(encoding="utf-8")
+    step = text[text.index("- name: グループ会社の計測を頼む") :]
+    step = step[: step.index("- name:", 10)]
+    check = step.index("'jp-all-listed-group' in t.column('population_id')")
+    assert 'gold/month=${{ steps.run.outputs.id }}/stats_overall.parquet' in step
+    assert check < step.index("gh workflow run monthly.yml")
+    assert "exit 0" in step[check : step.index("gh workflow run monthly.yml")]
+
+
 def test_資格情報つきの確認も配り終わるまで待つ():
     """**認証なしの 401 は関数が返すので、中身より先に返る。**
 
