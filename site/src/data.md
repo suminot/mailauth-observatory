@@ -8,6 +8,7 @@ const sectors = FileAttachment("data/stats_by_sector.json").json();
 
 ```js
 import { rate, pct, indicators, entityIndicators, populationLabel } from "./components/format.js";
+import { monthNotice } from "./components/months.js";
 import { table } from "./components/table.js";
 ```
 
@@ -30,6 +31,12 @@ const population = view(
 // データはありません」から始まる
 const months = [...new Set(overall.filter((d) => d.population_id === population).map((d) => d.measured_month.slice(0, 7)))].sort().reverse();
 const month = view(Inputs.select(months, { label: "月", value: months[0] }));
+```
+
+```js
+// 計測していない月を黙って飛ばさない（components/months.js）
+const notice = monthNotice(population, months, month, "ja");
+display(notice ? html`<p class="gap-note">${notice.map((t) => html`${t}<br>`)}</p>` : html``);
 ```
 
 ```js

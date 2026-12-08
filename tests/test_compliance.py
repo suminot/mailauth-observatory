@@ -2544,3 +2544,23 @@ def test_houjin_bangou_webapi_notice_is_always_published():
     cfg = load_yaml("configs/publish.yaml")
     for pops in ({"jp-all-listed"}, {"us-all-listed"}, {"jp-all-listed", "jp-all-listed-group"}):
         assert notice in attribution_for(pops, cfg), f"{sorted(pops)} の公開で第6条の一文が落ちる"
+
+
+@pytest.mark.parametrize(
+    "page",
+    ["data.md", "sectors.md", "platforms.md", "en/data.md", "en/sectors.md", "en/platforms.md"],
+)
+def test_月を選ぶページは計測していない月を黙って飛ばさない(page):
+    """月の選択肢は数字がある月だけを並べるので、計測しなかった月（2026-10 の
+    国内）が黙って消える。2026-12-03 に「10 月が見当たらない」と問われた。"""
+    text = (repo_root() / "site" / "src" / page).read_text(encoding="utf-8")
+    assert "components/months.js" in text
+    lang = "en" if page.startswith("en/") else "ja"
+    assert f'monthNotice(population, months, month, "{lang}")' in text
+
+
+def test_計測していない月の注記は日英そろっている():
+    text = (repo_root() / "site/src/components/months.js").read_text(encoding="utf-8")
+    assert "export function missingMonths" in text
+    assert "この母集団で計測していない月" in text
+    assert "Months with no measurement for this population" in text
