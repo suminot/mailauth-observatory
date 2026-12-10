@@ -267,7 +267,7 @@ jobs:
           && steps.fill.outputs.ready == ''
           && steps.fill.outputs.pending != '0'
         run: |
-          gh workflow run ct-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main \
+          .github/scripts/dispatch.sh ct-backfill.yml \
             -f run_id="${{ steps.run.outputs.next }}"
           echo "積み残し ${{ steps.fill.outputs.pending }} 件。続きを頼んだ" >> "$GITHUB_STEP_SUMMARY"
 
@@ -285,6 +285,6 @@ jobs:
           && steps.fill.outputs.pending != ''
         run: |
           sleep 1200
-          gh workflow run ct-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main \
+          .github/scripts/dispatch.sh ct-backfill.yml \
             -f run_id="${{ steps.run.outputs.next }}"
           echo "crt.sh から取れなかった。20 分待って続きを頼んだ（積み残し ${{ steps.fill.outputs.pending }} 件）" >> "$GITHUB_STEP_SUMMARY"

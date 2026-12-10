@@ -2564,3 +2564,19 @@ def test_計測していない月の注記は日英そろっている():
     assert "export function missingMonths" in text
     assert "この母集団で計測していない月" in text
     assert "Months with no measurement for this population" in text
+
+
+@pytest.mark.parametrize("name", ["watchdog.yml", "ct-backfill.yml"])
+def test_chain_dispatch_retries(name: str) -> None:
+    """連鎖の次の回は、一時的な 5xx で切れないよう頼み直し付きで頼む（2026-12-10、
+    HTTP 503 で見張り役の連鎖が1回切れた）。"""
+    wf = (repo_root() / ".github" / "workflows" / name).read_text(encoding="utf-8")
+    assert "gh workflow run watchdog.yml" not in wf
+    assert "gh workflow run ct-backfill.yml" not in wf
+    assert ".github/scripts/dispatch.sh" in wf
+
+
+def test_dispatch_script_retries() -> None:
+    script = (repo_root() / ".github" / "scripts" / "dispatch.sh").read_text(encoding="utf-8")
+    assert "for wait in" in script
+    assert "exit 1" in script
