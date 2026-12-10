@@ -448,7 +448,7 @@ def test_進んだ回だけ続きを自分で頼む():
     assert ".crtsh_org.upstream_down == null" in fill
     assert "steps.fill.outputs.ready == ''" in cond, "流し直しを頼んだ回は続けない"
     assert "steps.fill.outputs.pending != '0'" in cond
-    assert "gh workflow run ct-backfill.yml" in step["run"]
+    assert ".github/scripts/dispatch.sh ct-backfill.yml" in step["run"]
     assert _index("続きを頼む") > _index("CT ログのキャッシュを保存"), (
         "保存する前に次の回を頼むと、次の回が古いキャッシュから始める"
     )
@@ -871,7 +871,7 @@ def test_取れなかった回も待ってから続きを頼む():
     assert "steps.fill.outputs.pending != '0'" in cond
     assert "monthly_running == '0'" in cond, "月次計測の終わりが頼むので、こちらは頼まない"
     run = step["run"]
-    assert run.index("sleep") < run.index("gh workflow run ct-backfill.yml")
+    assert run.index("sleep") < run.index(".github/scripts/dispatch.sh ct-backfill.yml")
     wait = int(run.split("sleep", 1)[1].split()[0])
     assert wait >= 15 * 60
     import yaml

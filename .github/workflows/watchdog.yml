@@ -35,7 +35,7 @@ defaults:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -69,7 +69,7 @@ jobs:
             reason=$(jq -r '.reason' <<<"$line")
             args=$(jq -r '.inputs | to_entries | map("-f \(.key)=\(.value)") | join(" ")' <<<"$line")
             # shellcheck disable=SC2086
-            gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref main $args
+            .github/scripts/dispatch.sh "$wf" $args
             echo "- $wf を頼んだ：$reason" >> "$GITHUB_STEP_SUMMARY"
           done < /tmp/actions.jsonl
 
@@ -78,5 +78,5 @@ jobs:
         if: always()
         run: |
           sleep 1500
-          gh workflow run watchdog.yml --repo "$GITHUB_REPOSITORY" --ref main
+          .github/scripts/dispatch.sh watchdog.yml
           echo "25 分後の見張りを頼んだ" >> "$GITHUB_STEP_SUMMARY"

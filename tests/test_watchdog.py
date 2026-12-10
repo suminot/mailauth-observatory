@@ -90,10 +90,12 @@ def test_見張り役は終わり際に次の見張り役を頼む():
     job = wf["jobs"]["watch"]
     last = job["steps"][-1]
     assert last.get("if") == "always()"
-    assert "gh workflow run watchdog.yml" in last["run"]
+    # 一時的な 5xx で連鎖が切れないよう、頼み直し付きで頼む（2026-12-10、HTTP 503）
+    assert ".github/scripts/dispatch.sh watchdog.yml" in last["run"]
     sleep = int(last["run"].split("sleep ")[1].split()[0])
-    # 待つ時間が job の上限に収まる（収まらないと次を頼む前に落ちる）
-    assert sleep + 10 * 60 < job["timeout-minutes"] * 60
+    # 待つ時間と頼み直しの待ち（最大 300 秒）が job の上限に収まる
+    # （収まらないと次を頼む前に落ちる）
+    assert sleep + 300 + 10 * 60 < job["timeout-minutes"] * 60
     assert wf["concurrency"]["group"] == "watchdog"
     assert wf["concurrency"]["cancel-in-progress"] is False
 
