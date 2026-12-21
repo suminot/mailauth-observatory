@@ -261,6 +261,23 @@ jobs:
       # 32本ずつ投げ続けた（手で止めた）。止まったら、次の schedule か
       # 月次計測の終わりから再開する。qps は変えない。
       # 同じ concurrency グループなので、この回が終わってから始まる
+      # **見張り役を見張る。** 見張り役の回がジョブを作られないまま止まると
+      # （2026-12-20 22:19、12-21 02:00）、見張り役の連鎖は切れ、schedule も
+      # ほとんど来ない。補充は 25 分ごとに回るので、ここで見張り役の一覧を見て、
+      # 45 分起動していなければ1本だけ頼む（判断は src/mailauth/watchdog.py）
+      - name: 見張り役が動いているか確かめる
+        if: always() && steps.busy.outputs.mode != 'skip'
+        continue-on-error: true
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/watchdog.yml/runs?per_page=10" \
+            --jq '[.workflow_runs[] | {workflow: "watchdog.yml", status, conclusion, created_at, title: .display_title}]' \
+            > /tmp/watch_runs.json
+          mailauth watchdog --runs /tmp/watch_runs.json --only watchdog.yml > /tmp/watch_actions.jsonl
+          if [ -s /tmp/watch_actions.jsonl ]; then
+            .github/scripts/dispatch.sh watchdog.yml
+            echo "見張り役を頼んだ：$(jq -r '.reason' /tmp/watch_actions.jsonl)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: 続きを頼む
         if: >-
           steps.fill.outputs.crtsh_ok == 'true'

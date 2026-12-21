@@ -126,6 +126,44 @@ def test_20分より長い待ちは止まっていると見て頼む():
                     _run("ct-backfill.yml", "pending", 40)]) == []
 
 
+def test_補充の側から見て見張り役が45分起動していなければ頼む():
+    """2026-12-20 22:19 と 12-21 02:00 の見張り役は、ジョブを作られないまま止まった。"""
+    runs = [_run("watchdog.yml", "completed", 60), _run("watchdog.yml", "queued", 33)]
+    acts = [a for a in _decide(runs) if a.workflow == "watchdog.yml"]
+    assert len(acts) == 1 and acts[0].inputs == {}
+    assert "60 分前" in acts[0].reason
+    # 連鎖が生きていれば頼まない
+    assert not [a for a in _decide([_run("watchdog.yml", "completed", 30)])
+                if a.workflow == "watchdog.yml"]
+    assert not [a for a in _decide([_run("watchdog.yml", "in_progress", 50)])
+                if a.workflow == "watchdog.yml"]
+    # 頼んだばかりの待ちは動いていると数える
+    assert not [a for a in _decide([_run("watchdog.yml", "completed", 60),
+                                    _run("watchdog.yml", "queued", 2)])
+                if a.workflow == "watchdog.yml"]
+
+
+def test_見張り役の一覧が無ければ見張り役を頼まない():
+    """見張り役は自分の一覧を取らない。渡されないときは何も言わない。"""
+    assert _decide([_run("ct-backfill.yml", "in_progress", 1)]) == []
+
+
+def test_補充は見張り役を見張る():
+    from pathlib import Path
+
+    import yaml
+    wf = yaml.safe_load(Path(".github/workflows/ct-backfill.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["backfill"]["steps"]
+    names = [s.get("name") for s in steps]
+    i = names.index("見張り役が動いているか確かめる")
+    step = steps[i]
+    assert "--only watchdog.yml" in step["run"]
+    assert ".github/scripts/dispatch.sh watchdog.yml" in step["run"]
+    assert step["continue-on-error"] is True
+    # 待ってから続きを頼む段（20 分眠る）より前に見る
+    assert i < names.index("取れなかった回は待ってから続きを頼む")
+
+
 def test_長く走っている実行は古くても動いていると数える():
     runs = [_run("ct-backfill.yml", "in_progress", 60 * 5)]
     assert _decide(runs) == []
