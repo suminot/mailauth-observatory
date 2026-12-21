@@ -33,6 +33,11 @@ STALE_WAITING = dt.timedelta(minutes=20)
 
 #: 補充がこれより長く起動していなければ頼む（CertSpotter の枠は1時間ごとに戻る）
 BACKFILL_GAP = dt.timedelta(minutes=50)
+#: 見張り役がこれより長く起動していなければ頼む（25 分ごとの連鎖＋待ちと余裕）。
+#: 見張り役は自分の一覧を見ないので、これは**補充の側から**見張り役を見るときだけ
+#: 使う（2026-12-20〜21 に見張り役の回が2度、ジョブを作られないまま止まり、
+#: 拾えたのは作業セッションの毎時の確認だけだった）
+WATCHDOG_GAP = dt.timedelta(minutes=45)
 #: 月次計測を、その月のいつから「来ているはず」と見るか（月初からの経過）
 MONTHLY_DUE = {
     "jp-all-listed": dt.timedelta(hours=14),  # 1日 02:00 の schedule ＋ 余裕
@@ -113,6 +118,17 @@ def decide(
             )
             actions.append(Action("ct-backfill.yml", f"補充の最後の起動が {ago}",
                                   {"run_id": month}))
+
+    # 見張り役の一覧が渡されたとき（補充の側から見るとき）だけ見る
+    watch = [r for r in runs if r.workflow == "watchdog.yml"]
+    if watch and not any(is_active(r, now) for r in watch):
+        last = max((r.created_at for r in watch if not is_stuck(r, now)), default=None)
+        if last is None or now - last > WATCHDOG_GAP:
+            ago = (
+                "止まった待ちしか無い" if last is None
+                else f"{int((now - last).total_seconds() // 60)} 分前"
+            )
+            actions.append(Action("watchdog.yml", f"見張り役の最後の起動が {ago}", {}))
 
     monthly = [r for r in runs if r.workflow == "monthly.yml"]
     if any(is_active(r, now) for r in monthly):

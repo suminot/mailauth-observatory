@@ -326,6 +326,9 @@ def ct_mail_queue_cmd(
 def watchdog_cmd(
     runs: Annotated[str, typer.Option("--runs", help="ワークフローの実行一覧（JSON の配列）")],
     month: Annotated[str, typer.Option("--month", help="見る月（YYYY-MM）")] = "",
+    only: Annotated[
+        str, typer.Option("--only", help="このワークフローを頼むものだけ出す（例 watchdog.yml）")
+    ] = "",
 ) -> None:
     """起動漏れの見張り役。頼むべき起動を1行ずつ JSON で出す（頼むのはワークフロー）。"""
     import datetime as dt
@@ -345,6 +348,8 @@ def watchdog_cmd(
     has_group = group_csv.is_file() and ",found," in group_csv.read_text(encoding="utf-8")
     for action in decide(dt.datetime.now(dt.UTC), parse_runs(rows), month=month,
                          gold_populations=pops, has_group_list=has_group):
+        if only and action.workflow != only:
+            continue
         typer.echo(json.dumps(action.to_dict(), ensure_ascii=False))
 
 
