@@ -111,6 +111,21 @@ def test_宙に浮いた古い待ちは動いていると数えない():
     assert _decide(runs) == []
 
 
+def test_20分より長い待ちは止まっていると見て頼む():
+    """2026-12-21 01:22 の補充はジョブを作られないまま queued で止まった。
+    最後に本当に動いた回（00:59）から数え、止まった回は起動したと数えない。"""
+    runs = [_run("ct-backfill.yml", "completed", 61),
+            _run("ct-backfill.yml", "queued", 25)]
+    assert [a.workflow for a in _decide(runs)] == ["ct-backfill.yml"]
+    assert "61 分前" in _decide(runs)[0].reason
+    # 本当に動いた回が新しければ、止まった回があっても頼まない
+    runs[0].created_at = NOW - dt.timedelta(minutes=30)
+    assert _decide(runs) == []
+    # 前の回が走っている間の並びの待ちは、長くても頼まない
+    assert _decide([_run("ct-backfill.yml", "in_progress", 70),
+                    _run("ct-backfill.yml", "pending", 40)]) == []
+
+
 def test_長く走っている実行は古くても動いていると数える():
     runs = [_run("ct-backfill.yml", "in_progress", 60 * 5)]
     assert _decide(runs) == []
