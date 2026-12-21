@@ -24,8 +24,12 @@ ACTIVE = frozenset({"queued", "in_progress", "pending", "waiting", "requested"})
 #: 待ちの状態（queued など）のまま、これより長くたった実行は「動いている」と
 #: 数えない。2026-12-07 19:12 と 19:17 に頼んだ見張り役・補充が、ジョブを1つも
 #: 作られないまま queued で止まり、取り消しも削除も GitHub に断られた。
-#: これを動いていると数えると、見張り役は補充を二度と頼まない
-STALE_WAITING = dt.timedelta(hours=2)
+#: これを動いていると数えると、見張り役は補充を二度と頼まない。
+#: 2026-12-20 22:19 の見張り役と 12-21 01:22 の補充も同じ止まり方をした
+#: （作業セッションが頼み直すと、新しい回はすぐ動いた）。並びの待ち
+#: （concurrency）は前の回が in_progress の間だけで、そのときは前の回が動いて
+#: いると数えるので、何も走っていないのに 20 分待ちのままなら止まっている
+STALE_WAITING = dt.timedelta(minutes=20)
 
 #: 補充がこれより長く起動していなければ頼む（CertSpotter の枠は1時間ごとに戻る）
 BACKFILL_GAP = dt.timedelta(minutes=50)
@@ -50,6 +54,11 @@ def is_active(run: Run, now: dt.datetime) -> bool:
     if run.status == "in_progress":
         return True
     return run.status in ACTIVE and now - run.created_at < STALE_WAITING
+
+
+def is_stuck(run: Run, now: dt.datetime) -> bool:
+    """待ちのまま宙に浮いた実行か（起動したと数えない）。"""
+    return run.status in ACTIVE and not is_active(run, now)
 
 
 @dataclass
@@ -94,7 +103,9 @@ def decide(
 
     backfill = [r for r in runs if r.workflow == "ct-backfill.yml"]
     if not any(is_active(r, now) for r in backfill):
-        last = max((r.created_at for r in backfill), default=None)
+        # 宙に浮いた待ちは起動したと数えない（その分だけ頼むのが遅れる）
+        last = max((r.created_at for r in backfill if not is_stuck(r, now)),
+                   default=None)
         if last is None or now - last > BACKFILL_GAP:
             ago = (
                 "一度も無い" if last is None
