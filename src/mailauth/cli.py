@@ -322,6 +322,136 @@ def ct_mail_queue_cmd(
                           ensure_ascii=False))
 
 
+@app.command("drs-discover")
+def drs_discover_cmd(
+    entities: Annotated[str, typer.Option("--entities", help="P1 の entities.parquet（silver）")],
+    population: Annotated[str, typer.Option("--population", help="母集団（出力の名前に使う）")],
+    out: Annotated[str, typer.Option("--out", help="暗号化した結果を書く場所")],
+    facts: Annotated[
+        str, typer.Option("--facts", help="P5 の facts.parquet（すでに測ったドメインを除く）")
+    ] = "",
+    run: RunOption = "",
+    max_minutes: Annotated[
+        float, typer.Option("--max-minutes", help="DRS を引く時間の上限（DNS は別）")
+    ] = 240.0,
+    limit: Annotated[int, typer.Option("--limit", help="先頭の N 社だけ（試すとき）")] = 0,
+    max_new: Annotated[
+        int, typer.Option("--max-new-per-company", help="1社で測る新しいドメインの上限")
+    ] = 300,
+) -> None:
+    """DRS（WhoisXML の Reverse WHOIS）で、まだ測っていないドメインを探して測る。
+
+    **結果は暗号化してしか書かない**（WhoisXML の規約：社内利用のみ。このリポジトリと
+    ログは公開）。標準出力に出すのは、回数・クレジット・誤りの種類だけ。
+    `MAILAUTH_WHOISXML_API_KEY` が無ければ、理由を書いて何もせず終わる。
+    """
+    import os
+    import time
+
+    import pandas as pd
+
+    from .config import load_yaml
+    from .drs_discover import run as drs_run
+    from .drs_discover import write_outputs
+    from .exclusions import load as load_exclusions
+    from .exclusions import require_available
+    from .paths import cache_root, config_path
+    from .resolver import DnsResolver
+    from .sealed import KEY_ENV, derive_key
+    from .whoisxml import ReverseWhoisClient
+
+    run_id = validate_run_id(run or default_run_id())
+    api_key = os.environ.get(KEY_ENV, "").strip()
+    if not api_key:
+        typer.echo(json.dumps({"skipped": f"{KEY_ENV} が設定されていない"}, ensure_ascii=False))
+        return
+    key = derive_key(api_key)
+    excluded = load_exclusions()
+    require_available(excluded)
+
+    ent = pd.read_parquet(entities)
+    fct = pd.read_parquet(facts, columns=["domain_id"]) if facts else None
+    cand = config_path("candidates.yaml")
+    cfg = load_yaml(cand) if cand.is_file() else {}
+    res_cfg = (cfg or {}).get("resolver") or {}
+    resolver = DnsResolver(
+        nameservers=res_cfg.get("nameservers") or None,
+        timeout=float(res_cfg.get("timeout_sec", 5)),
+        retries=int(res_cfg.get("retries", 2)),
+        qps=float(res_cfg.get("qps", 20)),
+    )
+    client = ReverseWhoisClient(
+        api_key,
+        cache_dir=cache_root() / "whoisxml" / f"month={run_id}" / population,
+        cache_key=key,
+    )
+    try:
+        results, rows, summary = drs_run(
+            ent,
+            fct,
+            population=population,
+            month=run_id,
+            lookup=client.lookup,
+            resolver=resolver,
+            excluded=excluded,
+            max_new_per_entity=max_new,
+            deadline=time.monotonic() + max_minutes * 60,
+            limit=limit or None,
+            client_stats=lambda: {
+                "previews": client.previews,
+                "purchases": client.purchases,
+                "errors_by_kind": client.errors_by_kind,
+                "stopped": client.stopped,
+            },
+        )
+    finally:
+        client.close()
+    write_outputs(Path(out), results, rows, summary, key)
+    # **件数の要約だけ。** 見つかった数も出さない（取得データの派生物になる）
+    typer.echo(json.dumps(
+        {
+            "population": summary.population,
+            "month": summary.month,
+            "entities_total": summary.entities_total,
+            "entities_searched": summary.entities_searched,
+            "excluded_entities": summary.excluded_entities,
+            "previews": summary.previews,
+            "purchases_credits": summary.purchases,
+            "from_cache": summary.lookups_from_cache,
+            "errors_by_kind": summary.errors_by_kind,
+            "stopped": summary.stopped,
+            "out_of_time": summary.out_of_time,
+            "elapsed_sec": summary.elapsed_sec,
+        },
+        ensure_ascii=False,
+        indent=1,
+    ))
+    if summary.stopped:
+        raise typer.Exit(code=2)
+
+
+@app.command("drs-unseal")
+def drs_unseal_cmd(
+    src: Annotated[str, typer.Argument(help="暗号化したファイル")],
+    dest: Annotated[str, typer.Argument(help="書き出す先")],
+) -> None:
+    """暗号化した DRS の結果を戻す（デプロイで、認証の内側に置くとき）。
+
+    **中身を標準出力に出さない。** ファイルに書くだけ。
+    """
+    import os
+
+    from .sealed import KEY_ENV, derive_key, read_sealed
+
+    api_key = os.environ.get(KEY_ENV, "").strip()
+    if not api_key:
+        typer.echo(f"{KEY_ENV} が設定されていない", err=True)
+        raise typer.Exit(code=1)
+    data = read_sealed(Path(src), derive_key(api_key))
+    Path(dest).parent.mkdir(parents=True, exist_ok=True)
+    Path(dest).write_bytes(data)
+
+
 @app.command("watchdog")
 def watchdog_cmd(
     runs: Annotated[str, typer.Option("--runs", help="ワークフローの実行一覧（JSON の配列）")],
