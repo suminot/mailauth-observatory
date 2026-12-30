@@ -1,0 +1,214 @@
+name: DRS で追加ドメインを探す
+
+# WhoisXML API の Reverse WHOIS（Domain Research Suite）で、社名（登録組織名の
+# 完全一致）から登録ドメインを引き、**まだ測っていないもの**の MX・SPF・DMARC を
+# 測る（src/mailauth/drs_discover.py）。
+#
+# **結果は暗号化してしか置かない。** WhoisXML の規約は、取得データとその派生物を
+# 契約者の組織の外に出すことを禁じている（社内利用のみ）。このリポジトリも
+# Actions のログも成果物も公開なので、成果物とキャッシュは暗号化し、ログには
+# 回数・クレジット・誤りの種類だけを出す。中身はデプロイで復号し、Basic 認証の
+# 内側（運営者の組織の中の人だけ）に置く。
+#
+# **公開の集計（gold）には混ぜない**（運営者の判断、2026-12-30）。
+#
+# 鍵は GitHub secret の MAILAUTH_WHOISXML_API_KEY。暗号の鍵もここから作る。
+# 無ければ何もしない。
+
+on:
+  # 月次計測（国内は1日、米国は2日）の silver がそろった後
+  schedule:
+    - cron: "29 5 3 * *"
+  workflow_dispatch:
+    inputs:
+      population:
+        description: "母集団（all なら3つとも）"
+        required: false
+        default: "all"
+        type: choice
+        options: [all, jp-all-listed, us-all-listed, jp-all-listed-group]
+      run_id:
+        description: "どの月の silver を使うか（YYYY-MM）。既定は当月、無ければ前月"
+        required: false
+      limit:
+        description: "先頭の N 社だけ（試すとき）。0 は全社"
+        required: false
+        default: "0"
+
+concurrency:
+  group: drs-discover
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # silver の成果物を読む・デプロイを頼む
+  actions: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      pops: ${{ steps.p.outputs.pops }}
+      ready: ${{ steps.p.outputs.ready }}
+    env:
+      MAILAUTH_WHOISXML_API_KEY: ${{ secrets.MAILAUTH_WHOISXML_API_KEY }}
+    steps:
+      - id: p
+        run: |
+          if [ -z "$MAILAUTH_WHOISXML_API_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo 'pops=[]' >> "$GITHUB_OUTPUT"
+            {
+              echo "### DRS で追加ドメインを探す：鍵が無いので何もしない"
+              echo
+              echo 'GitHub secret `MAILAUTH_WHOISXML_API_KEY` に WhoisXML API の鍵を登録すると動く。'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          POP="${{ github.event.inputs.population }}"
+          if [ -z "$POP" ] || [ "$POP" = "all" ]; then
+            echo 'pops=["jp-all-listed","us-all-listed","jp-all-listed-group"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "pops=[\"$POP\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  discover:
+    needs: plan
+    if: needs.plan.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      # **1本ずつ。** WhoisXML の上限（1秒 30 回）を3本で分け合わない
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        pop: ${{ fromJSON(needs.plan.outputs.pops) }}
+    env:
+      MAILAUTH_WHOISXML_API_KEY: ${{ secrets.MAILAUTH_WHOISXML_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 使う silver を探す
+        id: silver
+        run: |
+          WANT="${{ github.event.inputs.run_id }}"
+          if [ -n "$WANT" ]; then MONTHS="$WANT"
+          else MONTHS="$(date -u +%Y-%m) $(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)"
+          fi
+          found=""
+          for M in $MONTHS; do
+            name="silver-${{ matrix.pop }}-$M"
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=20" \
+                    --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+            if [ -n "$run" ]; then found="$M $run $name"; break; fi
+          done
+          if [ -z "$found" ]; then
+            echo "::warning::${{ matrix.pop }} の silver の成果物が無い（$MONTHS）"
+            echo "- ${{ matrix.pop }}：silver の成果物が無いので引かなかった" >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          read -r M RUN NAME <<< "$found"
+          mkdir -p /tmp/silver
+          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" -n "$NAME" -D /tmp/silver
+          ENT=$(find /tmp/silver -name entities.parquet | head -1)
+          FACTS=$(find /tmp/silver -name facts.parquet | head -1)
+          if [ -z "$ENT" ]; then
+            echo "::warning::$NAME に entities.parquet が無い"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "month=$M" >> "$GITHUB_OUTPUT"
+          echo "entities=$ENT" >> "$GITHUB_OUTPUT"
+          echo "facts=$FACTS" >> "$GITHUB_OUTPUT"
+          echo "${{ matrix.pop }}：$NAME（run $RUN）を使う"
+
+      - uses: actions/setup-python@v5
+        if: steps.silver.outputs.ok == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 依存関係のインストール
+        if: steps.silver.outputs.ok == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      # 同じ月に引き直してもクレジットを使わない。**中身は暗号化してある**
+      # （キャッシュは公開リポジトリのものなので、念のため）
+      - name: DRS のキャッシュを復元
+        if: steps.silver.outputs.ok == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/whoisxml
+          key: drs-${{ matrix.pop }}-${{ steps.silver.outputs.month }}-${{ github.run_id }}
+          restore-keys: drs-${{ matrix.pop }}-${{ steps.silver.outputs.month }}-
+
+      # **出力をそのままログに出してよいのは、CLI が件数しか出さないから。**
+      # 社名とドメインの組はファイル（暗号化済み）にしか書かない
+      - name: 社名で引いて、まだ測っていないドメインを測る
+        id: drs
+        if: steps.silver.outputs.ok == 'true'
+        run: |
+          set +e
+          FACTS_OPT=""
+          [ -n "${{ steps.silver.outputs.facts }}" ] && FACTS_OPT="--facts ${{ steps.silver.outputs.facts }}"
+          mailauth drs-discover \
+            --entities "${{ steps.silver.outputs.entities }}" $FACTS_OPT \
+            --population "${{ matrix.pop }}" \
+            --run "${{ steps.silver.outputs.month }}" \
+            --out /tmp/drs-out \
+            --limit "${{ github.event.inputs.limit || '0' }}" \
+            --max-minutes 240 > /tmp/drs-summary.json
+          rc=$?
+          set -e
+          cat /tmp/drs-summary.json
+          {
+            echo "### ${{ matrix.pop }}（${{ steps.silver.outputs.month }}）"
+            echo
+            echo '```json'
+            cat /tmp/drs-summary.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = "2" ]; then
+            echo "::error::WhoisXML が止めた（鍵かクレジット）。上の stopped を見ること"
+          fi
+          exit $rc
+
+      - name: DRS のキャッシュを保存
+        if: always() && steps.silver.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/whoisxml
+          key: drs-${{ matrix.pop }}-${{ steps.silver.outputs.month }}-${{ github.run_id }}
+
+      # **暗号化したものだけを置く。** 成果物は GitHub にログインしている人なら
+      # 誰でも取れる
+      - name: 暗号化した結果を成果物にする
+        if: steps.silver.outputs.ok == 'true' && steps.drs.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: drs-${{ matrix.pop }}-${{ steps.silver.outputs.month }}
+          path: /tmp/drs-out/*.sealed
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
+
+  # 認証の内側に置くために、デプロイを頼む（既定のトークンの workflow_dispatch は起動できる）
+  publish:
+    needs: [plan, discover]
+    # 1つの母集団が落ちても、置けたものは置く
+    if: always() && needs.plan.outputs.ready == 'true' && needs.discover.result != 'skipped' && needs.discover.result != 'cancelled'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -27,6 +27,9 @@ dependencies = [
     "zstandard>=0.22",
     # PSL 解決。Tree Walk との差分検出に使う
     "publicsuffixlist>=0.10",
+    # DRS（WhoisXML）の結果を暗号化して持つ（sealed.py）。公開リポジトリの
+    # 成果物・キャッシュに、社内利用に限られるデータを平文で置かない
+    "cryptography>=42",
 ]
 
 [project.optional-dependencies]

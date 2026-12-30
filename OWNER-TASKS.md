@@ -42,6 +42,19 @@ Wikidata（CC0）なので、必要なのは `MAILAUTH_CONTACT_EMAIL` ひとつ 
 gBizINFO は申請制で待たされるが、**待っている間に他が止まらない**のが
 この順序の理由である。
 
+### DRS（WhoisXML API）の鍵を登録する（2026-12-30）
+
+社名から新しいドメインを探す経路（BACKLOG 54）に要る。**登録するのはこれだけ。**
+
+1. github.com/suminot/mailauth-observatory/settings/secrets/actions/new を開く
+   （スマホならブラウザで。GitHub のアプリではこの画面が出ない）
+2. Name `MAILAUTH_WHOISXML_API_KEY` / Secret に WhoisXML のアカウント画面の API キー
+
+鍵はチャットや issue に貼らない。結果は暗号化してしか置かず、サイトの
+`/companies/drs/`（Basic 認証の内側）でだけ見られる。**組織の外に共有しない**
+（WhoisXML の規約で社内利用に限られる）。鍵を取り替えたら、Actions →
+「DRS で追加ドメインを探す」→ Run workflow で引き直す。
+
 ---
 
 ## 全体の一覧
