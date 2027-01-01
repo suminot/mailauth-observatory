@@ -100,7 +100,46 @@ defaults:
     shell: bash
 
 jobs:
+  # **遅れて起動した schedule で、同じ月を二重に測らない。** GitHub の
+  # schedule は月初に何時間も遅れることがあり、2027-01-01 は 02:00 の予定が
+  # 09:35 に起動した。二重目の見張りは 02:33 に起動していないのを見て手で
+  # 頼んでおり、その回は 07:29 に終わっていた。遅れて来た schedule は
+  # 同じ月の国内をもう一度 P1 から測り、5時間のあいだ CT の補充を組織名
+  # だけに絞らせた（補充は月次計測が走っている間ドメインの積み残しに
+  # 触らない）。手で頼んだ回はいつも run_id と母集団を名前に持つので、
+  # それで見分ける。失敗した回や取り消した回は数えない（測り直しが要る）
+  late:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.dup.outputs.skip }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 同じ月の国内がもう頼まれていないか確かめる
+        id: dup
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RUN_ID=$(date -u +%Y-%m)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/monthly.yml/runs?per_page=30" \
+                --jq "[.workflow_runs[]
+                       | select(.id != ${{ github.run_id }})
+                       | select(.display_title | contains(\"$RUN_ID\") and contains(\"jp-all-listed.yaml\"))
+                       | select(.status != \"completed\" or .conclusion == \"success\")
+                      ] | length")
+          if [ "$n" != "0" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "国内 $RUN_ID の月次計測はもう手で頼まれている（$n 本）。遅れて起動した schedule なので測らない" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   measure:
+    needs: late
+    if: needs.late.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # P4 は30,000ドメインで3時間を見込む。6時間上限に対する余裕を取る
     timeout-minutes: 330

@@ -2580,3 +2580,21 @@ def test_dispatch_script_retries() -> None:
     script = (repo_root() / ".github" / "scripts" / "dispatch.sh").read_text(encoding="utf-8")
     assert "for wait in" in script
     assert "exit 1" in script
+
+
+def test_late_schedule_does_not_measure_the_same_month_twice():
+    """遅れて起動した schedule は、手で頼んだ同じ月の国内を測り直さない（2027-01-01）。"""
+    import yaml
+
+    path = repo_root() / ".github" / "workflows" / "monthly.yml"
+    jobs = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
+    assert jobs["measure"]["needs"] == "late"
+    assert "needs.late.outputs.skip" in jobs["measure"]["if"]
+    script = jobs["late"]["steps"][0]["run"]
+    # schedule の回だけを止める。手で頼んだ回は通す
+    assert 'github.event_name }}" != "schedule"' in script
+    # 国内だけを見る（jp-all-listed-group.yaml を拾わない）
+    assert "jp-all-listed.yaml" in script
+    # 自分自身と、失敗・取り消しの回は数えない
+    assert "github.run_id" in script
+    assert '.conclusion == \\"success\\"' in script
