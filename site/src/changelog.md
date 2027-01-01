@@ -3,11 +3,11 @@
 計測方法や集計定義の変更を記録する。数字が前月と比べて動いたとき、
 **実態が変わったのか計測が変わったのか**を区別できるようにするためである。
 
-この一覧は `mailauth changelog` が生成している（2026-12-05T10:39:38+00:00）。
+この一覧は `mailauth changelog` が生成している（2027-01-01T20:45:42+00:00）。
 版の変化は機械が検出するが、**それが数字にどう影響したかは人が書く。**
 「解釈」の欄が空いている月は、まだ書かれていないということである。
 
-## 2026-12
+## 2027-01
 
 ### 計測側の変更
 
@@ -28,6 +28,37 @@
 - `p6_infer` の設定が変わった （(なし) → (なし)）
 
 > 解釈: 
+
+### 主要指標の増減
+
+| 母集団 | 指標 | 前月 | 当月 | 差 |
+|---|---|---|---|---|
+| jp-all-listed-group | total_entities | 1282 | 1277 | -5 |
+| jp-all-listed-group | total_domains | 1646 | 1378 | -268 |
+| jp-all-listed-group | observed_domains | 1646 | 1378 | -268 |
+| jp-all-listed-group | entities_with_domains | 1280 | 1276 | -4 |
+| jp-all-listed-group | spf_adopted_domains | 1327 | 1150 | -177 |
+| jp-all-listed-group | dmarc_adopted_domains | 964 | 830 | -134 |
+| jp-all-listed-group | dmarc_enforced_domains | 240 | 201 | -39 |
+| jp-all-listed-group | enforced_reject_domains | 97 | 86 | -11 |
+| jp-all-listed-group | dkim_detected_domains | 617 | 557 | -60 |
+| jp-all-listed-group | parked_neglected | 237 | 157 | -80 |
+| jp-nikkei225-group | total_entities | 224 | 223 | -1 |
+| jp-nikkei225-group | total_domains | 276 | 238 | -38 |
+| jp-nikkei225-group | observed_domains | 276 | 238 | -38 |
+| jp-nikkei225-group | entities_with_domains | 224 | 223 | -1 |
+| jp-nikkei225-group | spf_adopted_domains | 219 | 184 | -35 |
+| jp-nikkei225-group | dmarc_adopted_domains | 176 | 144 | -32 |
+| jp-nikkei225-group | dmarc_enforced_domains | 52 | 45 | -7 |
+| jp-nikkei225-group | enforced_reject_domains | 29 | 24 | -5 |
+| jp-nikkei225-group | dkim_detected_domains | 102 | 83 | -19 |
+| jp-nikkei225-group | parked_neglected | 45 | 44 | -1 |
+
+- 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
+
+## 2026-12
+
+計測側の変更はない。
 
 ### 主要指標の増減
 
@@ -86,8 +117,6 @@
 | us-all-listed | dkim_detected_domains | 4938 | 4917 | -21 |
 | us-all-listed | parked_hardened | 114 | 73 | -41 |
 | us-all-listed | parked_neglected | 1708 | 1608 | -100 |
-
-- 計測側の変更と数字の変化が同じ月に起きている。**この月の増減を実態の変化として読んではいけない。** どちらの寄与かを人が書くこと
 
 ## 2026-11
 
